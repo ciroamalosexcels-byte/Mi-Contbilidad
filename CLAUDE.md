@@ -83,6 +83,9 @@ App de finanzas personales de Ciro. PWA + APK Android con Capacitor.
 - En Funciones extras y Métricas mensuales no usar texto completamente en mayúsculas; mantener tipografía compacta y márgenes laterales cómodos en mobile
 - Sin emojis en ninguna parte del código ni la UI — usar SVGs o texto plano
 
+## Bitácora
+- Historial completo de cambios en `BITACORA.md`. Agregar ahí cada cambio nuevo con fecha y hora.
+
 ## Fixes importantes ya hechos
 > Cada entrada nueva que se agregue acá debe incluir fecha y hora (ej: `2026-09-17 14:30`).
 - `2026-10-22 16:20` App 100% offline: las fuentes de Google Fonts (Nunito, Poppins, JetBrains Mono, Press Start 2P, Plus Jakarta Sans) ahora están en `www/assets/fonts/gf/` con `fonts.css` local. Antes se cargaban desde internet en el `<head>` y sin conexión la app quedaba en blanco. No volver a agregar recursos externos (CDN, fuentes remotas).
