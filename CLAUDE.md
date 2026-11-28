@@ -23,9 +23,13 @@ App de finanzas personales de Ciro. PWA + APK Android con Capacitor.
 - Cada función extra tiene toggle on/off en **Configuración → Funciones extras** (`state.features.{graficosExt,busqueda,pdf,notifInteligentes}`)
 
 ## Temas: `light`, `dark`, `win`, `matrix`, `neo`, `blob`, `mosca` (8-bit)
+- `neo` se llama **Kyro Neo**, es el tema por defecto y sigue el branding de KyroNeoBoard / KyroZineGenerator / Kyro Reloj (ver BITACORA 2026-11-27). Su CSS está en el bloque `<style id="neo-kyro">` al final de los estilos de `www/index.html`. Sin bordes (solo sombra dura de tinta), colchoneta verde con cuadrícula, píldoras, Archivo + Bowlby One SC, etiquetas sin mayúsculas, botones redondos de 34 px para acciones
 
 ## App ID
 - `com.ciro.flyfinanzas` (Capacitor, `appName`: "Flyfinanzas", `webDir`: `www`)
+
+## Nombres
+- Lo que antes se llamaba "Falta pagar" / "A pagar" / "Pendiente de pago" ahora se llama siempre **Deuda** (bloque del resumen, panel de avisos, PDF mensual)
 
 ## Navegación
 - Barra inferior fija: Lista, Calendario, Métricas, Configuración
@@ -40,12 +44,13 @@ App de finanzas personales de Ciro. PWA + APK Android con Capacitor.
 - Plugin: `@capacitor/local-notifications` (Capacitor 6)
 - Se programan 3 días antes y el mismo día para deudas, cuotas, gastos fijos y cobros
 - También aviso de resumen mensual si está activado
+- Avisos de inactividad: si hoy no hay movimientos, notificaciones a las 12:00, 18:00 y 21:00 (IDs 9100-9111, 4 días); se reprograman al guardar. Tocar un aviso de deuda llama `focusMovement(id)` (brillo amarillo, 3 pulsaciones)
 - Ícono: `www/assets/ic_notification.png` (mosca pixel art, negro sobre blanco)
   - El workflow lo convierte a blanco sobre transparente con ImageMagick y lo copia a `android/app/src/main/res/drawable/`
   - Configurado en `capacitor.config.json` → `LocalNotifications.smallIcon: "ic_notification"`
 
 ## Sonidos
-- Archivos en `www/assets/sounds/`: `movement-added.mp3`, `action-open.mp3`, `navigation.mp3`
+- Archivos en `www/assets/sounds/`: `movement-added.mp3`, `action-open.mp3`, `navigation.mp3`, `delete.wav` (borrar). Pagar/cobrar usa `movement`, abrir avisos usa `action`
 - No requieren plugins, reproducción nativa del browser
 
 ## Google Drive
@@ -79,7 +84,7 @@ App de finanzas personales de Ciro. PWA + APK Android con Capacitor.
 ## UX general
 - Todas las modales se cierran al tocar fuera (un solo `querySelectorAll('.ov')` con `closeOverlay`)
 - `-webkit-text-size-adjust:100%` en body para evitar zoom automático en mobile (afectaba a todos los temas excepto blob)
-- Neo: colores claros (`#c1efb4`, `#ffdad6`, `#bee9ff`, `#ffdb6e`) en dots, KPI vals y "Falta pagar"
+- Neo: colores claros (`#c1efb4`, `#ffdad6`, `#bee9ff`, `#ffdb6e`) en dots, KPI vals y "Deuda"
 - En Funciones extras y Métricas mensuales no usar texto completamente en mayúsculas; mantener tipografía compacta y márgenes laterales cómodos en mobile
 - Sin emojis en ninguna parte del código ni la UI — usar SVGs o texto plano
 

@@ -303,7 +303,8 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 .bar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:2px}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:.4s}
 .daily-budget-card{display:none;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;margin:-2px 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
-.daily-budget-card.show{display:flex}.daily-budget-card .daily-copy{min-width:0}.daily-budget-card .daily-title{font-size:.76rem;color:var(--muted);font-weight:800}.daily-budget-card .daily-detail{font-size:.72rem;color:var(--muted);font-weight:700;margin-top:2px}.daily-budget-card .daily-value{font-size:1.05rem;font-weight:900;color:var(--ok);white-space:nowrap}.daily-budget-card.over .daily-value{color:var(--rojo)}
+.daily-bar{height:5px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.daily-bar>i{display:block;height:100%;border-radius:99px;background:var(--ok)}.daily-budget-card.over .daily-bar>i{background:var(--rojo)}
+.daily-budget-card.show{display:block}.daily-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.daily-side{text-align:right}.daily-cap{font-size:.7rem;color:var(--muted);font-weight:800}.daily-foot{display:flex;justify-content:space-between;font-size:.76rem;font-weight:800;color:var(--muted);margin-top:6px}.daily-budget-card .daily-copy{min-width:0}.daily-budget-card .daily-title{font-size:.76rem;color:var(--muted);font-weight:800}.daily-budget-card .daily-detail{font-size:.72rem;color:var(--muted);font-weight:700;margin-top:2px}.daily-budget-card .daily-value{font-size:1.05rem;font-weight:900;color:var(--ok);white-space:nowrap}.daily-budget-card.over .daily-value{color:var(--rojo)}
 
 .alerts{display:none;margin-bottom:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass);box-shadow:var(--shadow)}
 .alerts.open{display:block}
@@ -353,13 +354,27 @@ body.dark .al button{color:#04231a}
 .opts-hint{align-self:center;font-size:.78rem;line-height:1.35}
 
 .list{border-radius:var(--r);overflow:hidden}
+.money-wrap{position:relative;display:block}.money-wrap::before{content:'$';position:absolute;left:15px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--muted);pointer-events:none;z-index:1}.money-wrap>input.money-input{padding-left:32px!important}
+.btn-row{display:flex;gap:10px;margin-top:10px}.btn-row>button{flex:1;margin:0!important;width:auto!important}.btn-row>.save,.btn-row>.bigadd{flex:1.6;width:auto!important;margin-top:0!important}
+.btn-row .repeat-btn{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:12px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:.9rem;cursor:pointer;text-transform:none;letter-spacing:0}
+.btn-row .repeat-btn input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.btn-row .repeat-btn:has(input:checked){background:var(--accent);color:#fff;border-color:transparent}
+.btn-row .repeat-btn:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.btn-cancel{padding:12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:.9rem;cursor:pointer}
+.mstat-cat{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}.mstat-cat-ico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff}.mstat-cat-name{font-size:.72rem;font-weight:800;line-height:1.15;text-align:center;overflow-wrap:normal}
+.lh-text{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0}
+.lh-actions{display:flex;gap:8px;margin-left:auto;align-items:center}
+.lh-btn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);color:var(--txt);cursor:pointer}
+.lh-btn svg{width:18px;height:18px}
 .lh{padding:12px 16px;font-weight:900;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .vbtn{background:var(--glass2);color:var(--muted);border:1px solid var(--line);padding:7px 13px;font-size:.85rem}
 .vbtn.on{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
 .item{display:flex;flex-direction:row;align-items:flex-start;gap:11px;padding:12px 16px;border-bottom:1px solid var(--line);position:relative}
 .item-avatar-col{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
 .item-avatar{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
-.item-avatar-meta{width:42px;min-height:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.item-avatar-meta{width:42px;min-height:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;overflow:visible}
+.item-avatar-meta .meta-row{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.item-avatar-meta .movement-repeat{display:inline-flex;color:var(--muted)}.item-avatar-meta .movement-repeat svg{width:14px;height:14px}
 .item-avatar-meta .time{display:inline-flex;align-items:center;gap:3px;font-size:.68rem;font-weight:800;color:var(--muted);white-space:nowrap}
 .item-avatar-meta .time svg{width:11px;height:11px}
 .pay-badge{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--line);color:transparent;border:2px solid transparent}
@@ -402,12 +417,13 @@ body.dark .al button{color:#04231a}
 .cw{text-align:center;font-size:.7rem;font-weight:800;color:var(--muted);padding-bottom:2px}
 .cc{min-height:64px;background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:.12s}
 .cc.empty{background:transparent;border:none;cursor:default}
+.cc.out{opacity:.45;cursor:default}
 .cc.has:hover{border-color:var(--accent)}
 .cc.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .cnum{font-size:.8rem;font-weight:800}
 .cc.today .cnum{color:var(--accent)}
 .cdots{display:flex;gap:3px;flex-wrap:wrap}
-.cdot{width:7px;height:7px;border-radius:50%}
+.cdot{width:7px;height:7px;border-radius:50%}.cdot.multi{width:15px;height:15px;display:inline-grid;place-items:center;font-size:.58rem;font-weight:800;line-height:1;color:#fff}
 .cdot.ingreso{background:var(--c-ing)}.cdot.gasto{background:var(--c-gas)}.cdot.deuda{background:var(--c-deb)}.cdot.medeben{background:var(--c-md)}
 .cdot.od{background:var(--rojo);box-shadow:0 0 0 2px rgba(224,69,123,.4)}
 .cdue{font-size:.62rem;font-weight:800;color:var(--c-gas);margin-top:auto;line-height:1}
@@ -1767,6 +1783,501 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
   .pt{display:flex;gap:20px;flex-wrap:wrap;font-weight:900;padding-top:12px;margin-top:8px;border-top:2px solid #000}
 }
 </style>
+<link href="assets/fonts/archivo/archivo.css" rel="stylesheet">
+<style id="neo-kyro">
+/* === Neo = branding Kyro Neo (Neo Board / Zine Generator / Reloj) ===
+   Colchoneta de corte verde con cuadrícula, tarjetas crema, SIN bordes (solo sombra dura de tinta),
+   botones y campos en píldora, Archivo + Bowlby One SC, íconos solos en la barra inferior. */
+@font-face{font-family:'Bowlby One SC';src:url('assets/fonts/archivo/BowlbyOneSC-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+body.neo{
+  --txt:#16130f;--muted:#5f5849;--glass:#fffaf0;--glass2:#efe8d8;--line:transparent;
+  --shadow:4px 4px 0 #16130f;
+  --accent:#d9381a;--accent2:#ffe14d;--azul:#3d7be0;--c-md:#3d7be0;
+  --chart-ing:#2b6b58;--chart-gas:#d9381a;--chart-fixed:#ffe14d;
+  --chart-1:#2b6b58;--chart-2:#d9381a;--chart-3:#3d7be0;--chart-4:#ffe14d;--chart-5:#e2d9c3;--chart-6:#bfe3d6;--chart-7:#ffd400;--chart-8:#f2b8a8;
+  --nav-active-bg:#d9381a;--nav-active-text:#fffaf0;
+  background-color:#2b6b58!important;color:#16130f!important;
+}
+/* colchoneta de corte: cuadrícula fina cada 24px y marcada cada 120px */
+body.neo::before{
+  inset:0!important;
+  background-color:#2b6b58!important;
+  background-image:
+    linear-gradient(rgba(255,250,240,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,250,240,.16) 1px,transparent 1px),
+    linear-gradient(rgba(255,250,240,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,250,240,.08) 1px,transparent 1px)!important;
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px!important;
+}
+body.neo::after{display:none!important}
+body.neo,body.neo *{font-family:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important}
+body.neo h1,body.neo .kpi .val,body.neo .item .amt,body.neo .mstat .v,body.neo #goalTxt{font-family:'Bowlby One SC','Archivo',sans-serif!important;font-weight:400!important;letter-spacing:0!important}
+body.neo h2,body.neo h3,body.neo .kpi .lab{font-weight:800!important}
+body.neo .sub,body.neo label,body.neo .d2,body.neo .cat-tag,body.neo .cat-count,body.neo .mlegend,body.neo .calleg{color:#5f5849!important}
+body.neo .app-credit{color:#fffaf0!important}
+
+/* tarjetas: crema, sin borde, sombra dura de tinta */
+body.neo .kpi,body.neo .goal,body.neo .add,body.neo .list,body.neo .modal,body.neo .alert-head.toggle,body.neo .al,
+body.neo .settings-card,body.neo .settings-row,body.neo .settings-fold-panel>button,body.neo .dayrow,body.neo .mstat,body.neo .cc,
+body.neo .pv,body.neo .reassign-box,body.neo .cat-row{
+  background:#fffaf0!important;border:0!important;box-shadow:4px 4px 0 #16130f!important;border-radius:16px!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body.neo .modal{box-shadow:8px 8px 0 #16130f!important;border-radius:19px!important}
+body.neo .modal>h3,body.neo .modal>.row:first-child{border:0!important;background:transparent!important}
+body.neo .empty-ok{background:#fffaf0!important;color:#16130f!important;border:0!important;border-radius:16px!important;box-shadow:4px 4px 0 #16130f!important;font-weight:800}
+body.neo .divider-line,body.neo .settings-separator{background:#e2d9c3!important;height:2px!important}
+
+/* cabeceras de tarjeta: color plano, sin líneas */
+body.neo .kpi .lab,body.neo .list .lh,body.neo .goal-head{border:0!important}
+body.neo .goal-head{background:#ffe14d!important;border-radius:16px 16px 0 0!important}
+body.neo .list .lh{background:#e2d9c3!important}
+body.neo .alert-head.toggle{background:#2b6b58!important;color:#fffaf0!important}
+body.neo .kpi .lab{color:#16130f!important}
+body.neo .kpi.ing .lab,body.neo .kpi.ingblanco .lab{background:#2b6b58!important;color:#fffaf0!important}
+body.neo .kpi.gas .lab,body.neo .kpi.gasblanco .lab{background:#d9381a!important;color:#fffaf0!important}
+body.neo .kpi.bal .lab{background:#ffe14d!important}
+body.neo .kpi.deb .lab{background:#e2d9c3!important}
+body.neo .kpi.ing .val,body.neo .kpi.ingblanco .val{color:#2b6b58!important}
+body.neo .kpi.gas .val,body.neo .kpi.gasblanco .val{color:#d9381a!important}
+body.neo .kpi.bal .val,body.neo .kpi.deb .val{color:#16130f!important}
+body.neo .dot.ingreso{background:#2b6b58!important}
+body.neo .dot.gasto{background:#d9381a!important}
+body.neo .dot.deuda{background:#ffe14d!important}
+body.neo .dot.medeben{background:#3d7be0!important}
+body.neo .item .amt{color:#16130f!important}
+body.neo .item .amt.out{color:#d9381a!important}
+body.neo .item .amt.in{color:#2b6b58!important}
+
+/* botones: píldora o círculo, sin borde, sombra dura, rebote al apretar */
+body.neo button,body.neo .themebtn,body.neo .navm,body.neo .vbtn,body.neo .ico,body.neo .catbtn,body.neo .goal-more,body.neo footer button{
+  background:#fffaf0!important;color:#16130f!important;border:0!important;box-shadow:3px 3px 0 #16130f!important;border-radius:999px!important;font-weight:800!important;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background .15s ease,color .15s ease!important;
+}
+body.neo button:hover,body.neo .ico:hover,body.neo .vbtn:hover{background:#ffe14d!important;transform:translate(-1px,-1px)!important;box-shadow:4px 5px 0 #16130f!important}
+body.neo button:active{transform:translate(2px,2px)!important;box-shadow:0 0 0 #16130f!important}
+body.neo .vbtn.on,body.neo .seg-tabs button.on,body.neo .bigadd,body.neo .modal .save,body.neo .interpbtn,body.neo .micbtn,
+body.neo .voicetrigger,body.neo .fab-add,body.neo .fab-mic{
+  background:#d9381a!important;color:#fffaf0!important;border:0!important;box-shadow:4px 4px 0 #16130f!important;border-radius:999px!important;
+}
+body.neo .vbtn.on,body.neo .seg-tabs button.on{box-shadow:0 0 0 2px #fffaf0,4px 4px 0 2px #16130f!important}
+body.neo .bigadd:hover,body.neo .modal .save:hover,body.neo .interpbtn:hover,body.neo .micbtn:hover,body.neo .fab-add:hover,body.neo .fab-mic:hover{background:#ffe14d!important;color:#16130f!important}
+body.neo .tabs button.on[data-t=ingreso]{background:#2b6b58!important;color:#fffaf0!important}
+body.neo .tabs button.on[data-t=gasto]{background:#d9381a!important;color:#fffaf0!important}
+body.neo .tabs button.on[data-t=deuda]{background:#ffe14d!important;color:#16130f!important}
+body.neo .tabs button.on[data-t=medeben]{background:#3d7be0!important;color:#fffaf0!important}
+body.neo .badge{background:#d9381a!important;color:#fffaf0!important;border:0!important}
+
+/* selector de mes: una sola píldora */
+body.neo .monthsel.monthpill{background:#fffaf0!important;border:0!important;box-shadow:4px 4px 0 #16130f!important;border-radius:999px!important}
+body.neo .monthsel.monthpill select,body.neo .monthsel.monthpill .navm{background:transparent!important;box-shadow:none!important;border:0!important;color:#16130f!important}
+body.neo .monthsel.monthpill .navm:hover{background:#ffe14d!important;transform:none!important}
+
+/* campos: píldora rellena de papel, sin borde */
+body.neo input,body.neo select{
+  background:#efe8d8!important;color:#16130f!important;border:0!important;box-shadow:none!important;border-radius:999px!important;padding-left:16px!important;
+}
+body.neo textarea{background:#efe8d8!important;color:#16130f!important;border:0!important;box-shadow:none!important;border-radius:16px!important}
+body.neo input[type=checkbox],body.neo input[type=radio],body.neo input[type=range]{padding:0!important;background:transparent!important}
+body.neo input[type=range],body.neo input[type=checkbox],body.neo input[type=radio],body.neo .fijo-chk input{accent-color:#d9381a}
+body.neo input:focus,body.neo select:focus,body.neo textarea:focus{outline:0!important;box-shadow:0 0 0 3px #ffe14d!important}
+body.neo select option{background:#fffaf0!important;color:#16130f!important}
+body.neo input::placeholder,body.neo textarea::placeholder{color:#8a8271!important}
+
+/* barras, pastillas, avisos y calendario: sin bordes */
+body.neo .bar,body.neo .catrow .tr{background:#e2d9c3!important;border:0!important;box-shadow:none!important}
+body.neo .bar>i,body.neo .catrow .tr>i{background:#d9381a!important}
+body.neo .pill,body.neo .cat-tag,body.neo .badge{border:0!important}
+body.neo .pill.pago,body.neo .pill.cobrado{background:#2b6b58!important;color:#fffaf0!important}
+body.neo .pill.impago{background:#d9381a!important;color:#fffaf0!important}
+body.neo .pill.cobrar{background:#3d7be0!important;color:#fffaf0!important}
+body.neo .al,body.neo .al.r,body.neo .al.o,body.neo .al.y,body.neo .al.g{border:0!important}
+body.neo .al{box-shadow:inset 8px 0 0 #16130f,4px 4px 0 #16130f!important}
+body.neo .al.r{box-shadow:inset 8px 0 0 #d9381a,4px 4px 0 #16130f!important}
+body.neo .al.o{box-shadow:inset 8px 0 0 #ffd400,4px 4px 0 #16130f!important}
+body.neo .al.y{box-shadow:inset 8px 0 0 #ffe14d,4px 4px 0 #16130f!important}
+body.neo .al.g{box-shadow:inset 8px 0 0 #2b6b58,4px 4px 0 #16130f!important}
+body.neo .cc{outline:0!important}
+body.neo .cc.today{background:#ffe14d!important;outline:0!important}
+body.neo .mstat{border:0!important}
+body.neo .mstat:nth-child(1){box-shadow:inset 0 8px 0 #2b6b58,4px 4px 0 #16130f!important}
+body.neo .mstat:nth-child(2){box-shadow:inset 0 8px 0 #d9381a,4px 4px 0 #16130f!important}
+body.neo .mstat:nth-child(3){box-shadow:inset 0 8px 0 #ffe14d,4px 4px 0 #16130f!important}
+body.neo .msvg rect,body.neo .msvg path{stroke:none!important}
+body.neo .neo-sw{border:0!important;box-shadow:2px 2px 0 #16130f!important}
+body.neo .thememenu,body.neo .goal-menu{background:#fffaf0!important;border:0!important;box-shadow:4px 4px 0 #16130f!important;border-radius:16px!important}
+body.neo .thememenu button,body.neo .goal-menu button{box-shadow:none!important}
+body.neo .thememenu button.active{background:#ffe14d!important;color:#16130f!important;border:0!important}
+
+/* barra inferior: solo íconos, sin textos */
+body.neo .app-bottom-nav{background:#fffaf0!important;border:0!important;box-shadow:0 -4px 0 #16130f!important}
+body.neo .app-nav-item{border:0!important;box-shadow:none!important;border-radius:999px!important;min-height:52px}
+body.neo .app-nav-item span{display:none!important}
+body.neo .app-nav-item .ic{width:25px!important;height:25px!important}
+body.neo .app-nav-item.on{background:#d9381a!important;color:#fffaf0!important}
+
+/* resumen de arriba compacto: los 4 bloques en una sola fila y el objetivo más bajo */
+body.neo .cards{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-bottom:18px!important}
+body.neo .kpi{padding:8px!important;border-radius:14px!important;box-shadow:3px 3px 0 #16130f!important;min-width:0}
+body.neo .kpi .lab{margin:-8px -8px 8px!important;padding:5px 6px!important;font-size:.58rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.neo .kpi .val{font-family:'Archivo',sans-serif!important;font-weight:900!important;font-size:.82rem!important;line-height:1.1!important;white-space:nowrap;letter-spacing:-.02em!important;padding:2px 0 4px}
+body.neo .goal{padding:0 12px 10px!important}
+body.neo .goal-head{margin:0 -12px 8px!important;padding:6px 10px!important}
+/* calendario: mosaicos cuadrados de papel, bien separados */
+body.neo .cc{background:#fffaf0!important;box-shadow:3px 3px 0 #16130f!important;border-radius:12px!important;aspect-ratio:1/1;min-height:0!important}
+body.neo .cc.today{background:#ffe14d!important}
+body.neo .cc:hover{background:#ffe14d!important}
+/* disponible hoy: tarjeta propia con barra de lo gastado */
+body.neo .daily-budget-card{background:#fffaf0!important;border:0!important;border-radius:16px!important;box-shadow:4px 4px 0 #16130f!important;padding:12px 16px!important;margin:0 0 14px!important}
+body.neo .daily-budget-card .daily-title{font-size:.95rem!important;color:#16130f!important;font-weight:800}
+body.neo .daily-budget-card .daily-cap{color:#5f5849!important}
+body.neo .daily-budget-card .daily-foot{color:#16130f!important;font-size:.8rem;padding:0 8px}
+body.neo .daily-bar{height:8px;background:#e2d9c3;margin-top:8px}
+body.neo .daily-bar>i{background:#2b6b58}
+body.neo .daily-budget-card.over .daily-bar>i{background:#d9381a}
+body.neo .daily-budget-card .daily-value{font-family:'Bowlby One SC','Archivo',sans-serif!important;font-weight:400!important;font-size:1.15rem;color:#2b6b58!important;white-space:nowrap}
+body.neo .daily-budget-card.over .daily-value{color:#d9381a!important}
+
+/* objetivo de ingresos: puntito en la punta de la barra roja */
+body.neo .goal .bar{position:relative;overflow:visible!important;height:10px!important;margin:6px 8px 4px!important;background:#e2d9c3!important}
+body.neo .goal .bar>i{position:relative;background:#d9381a!important}
+body.neo .goal .bar>i::after{content:'';position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:#d9381a;box-shadow:2px 2px 0 #16130f}
+/* presupuesto diario: mismo puntito en la punta de la barra */
+body.neo .daily-bar{position:relative;overflow:visible!important;height:10px!important;margin:10px 8px 4px!important}
+body.neo .daily-bar>i{position:relative}
+body.neo .daily-bar>i::after{content:'';position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:inherit;box-shadow:2px 2px 0 #16130f}
+
+/* encabezado de la lista: título a la izquierda, lupa y más a la derecha */
+body.neo .lh-btn{width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important}
+body.neo .lh-btn svg{width:21px;height:21px}
+/* sin botón flotante del lápiz; el micrófono mide lo mismo que la campana y el más */
+body.neo #fabAdd{display:none!important}
+body.neo .fab-mic{width:46px!important;height:46px!important;border-radius:50%!important}
+body.neo .fab-mic svg{width:21px!important;height:21px!important}
+body.neo #lhAdd{background:#d9381a!important;color:#fffaf0!important}
+body.neo #searchToggle.on{background:#ffe14d!important}
+body.neo #lhAdd:hover{background:#ffe14d!important;color:#16130f!important}
+body.neo .list .lh{flex-wrap:nowrap!important}
+body.neo .search-wrap input[type=search]{padding-left:42px!important;padding-right:38px!important}
+body.neo .search-wrap .search-ic{opacity:.7;left:15px}
+body.neo .search-wrap .search-clear{box-shadow:none!important;background:transparent!important;border-radius:50%!important}
+/* movimientos: cada día arranca con una cinta de papel y más aire entre un día y otro */
+body.neo .date-sep{margin:18px 12px 6px!important;padding:7px 16px!important;background:#efe8d8!important;color:#16130f!important;font-size:.8rem!important;font-weight:800!important;border-radius:999px!important}
+body.neo #items .item+.item{border-top:2px solid #e9e4d8!important;border-radius:0!important;box-shadow:none!important}
+body.neo #items .date-sep+.item{border-top:0!important}
+body.neo #items>.date-sep:first-child{margin-top:6px!important}
+/* encabezado (tema, mes, campanita): se ve en todas las pestañas, no queda fijo y va un poco más arriba */
+body.neo .topbar{margin-top:-8px!important}
+
+/* ventanas emergentes: título alineado con los campos y la X a la derecha */
+body.neo .modal>h3,body.neo .modal>.row:first-child{margin:0 0 14px!important;padding:0 54px 0 0!important;min-height:44px;border-radius:0!important;display:flex;align-items:center}
+body.neo .modal{padding:22px!important}
+body.neo .btn-row>button{border-radius:999px!important;padding:13px 10px!important;font-weight:800!important}
+body.neo .btn-cancel{background:#fffaf0!important;color:#16130f!important;border:0!important}
+body.neo .money-wrap::before{color:#16130f;left:16px}
+
+/* listas desplegables: flecha propia con aire a la derecha */
+body.neo select{
+  -webkit-appearance:none!important;appearance:none!important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2316130f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")!important;
+  background-repeat:no-repeat!important;background-position:right 18px center!important;background-size:14px!important;
+  padding-right:42px!important;
+}
+body.neo .monthsel.monthpill select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2316130f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 6px center!important;background-size:12px!important;padding-right:24px!important}
+
+body.neo .quick-modal .tabs{margin-top:34px!important}
+/* botones de editar/borrar de cada movimiento: separados, sin que las sombras se pisen */
+body.neo .acts{gap:8px!important;margin-left:12px!important}
+body.neo .acts .ico{width:36px!important;height:36px!important;border-radius:50%!important;padding:0!important;display:grid;place-items:center}
+/* insignia de estado en el avatar: botón verde con tilde blanco y sombra dura (rojo con X si está pendiente) */
+body.neo .pay-badge,body.neo button.pay-badge,body.neo button.pay-badge:hover,body.neo button.pay-badge:active{
+  width:18px!important;height:18px!important;border-radius:50%!important;padding:0!important;transform:none!important;
+  background:#2b6b58!important;border:0!important;color:#fffaf0!important;box-shadow:2px 2px 0 #16130f!important;
+}
+body.neo .pay-badge svg{width:10px!important;height:10px!important;stroke-width:3.4}
+body.neo .pay-badge.pending,body.neo button.pay-badge.pending{background:#d9381a!important}
+body.neo button.pay-badge:hover{filter:brightness(1.12)}
+body.neo button.pay-badge:active{box-shadow:0 0 0 #16130f!important;transform:translate(2px,2px)!important}
+
+/* tres botones abajo: guardar, cancelar y repetir (botón con estado) */
+body.neo .btn-row>button{border-radius:999px!important;font-weight:800!important}
+body.neo .btn-row .repeat-btn{border:0!important;border-radius:999px!important;box-shadow:3px 3px 0 #16130f!important;color:#16130f!important;font-weight:800!important;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background .15s ease}
+body.neo .btn-row .repeat-btn:hover{background:#ffe14d!important;transform:translate(-1px,-1px);box-shadow:4px 5px 0 #16130f!important}
+body.neo .btn-row .repeat-btn:has(input:checked){color:#fffaf0!important}
+body.neo .btn-row .repeat-btn input{border-radius:999px!important;box-shadow:none!important;background:transparent!important}
+
+/* fila de tres botones: misma altura y ancho parejo, los secundarios en papel para que se lean como botones */
+body.neo .btn-row{align-items:stretch!important;gap:10px!important;padding:2px 3px 4px 0}
+body.neo .btn-row>button,body.neo .btn-row .repeat-btn{height:46px;min-height:46px;padding:0 8px!important;display:flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:.8rem!important;line-height:1}
+body.neo .btn-row>.save,body.neo .btn-row>.bigadd{flex:1.35!important}
+body.neo .btn-row>.btn-cancel,body.neo .btn-row .repeat-btn{flex:1!important;background:#efe8d8!important}
+body.neo .btn-row .repeat-btn:has(input:checked){background:#d9381a!important}
+body.neo .btn-row .repeat-btn svg{width:15px;height:15px;flex:none}
+/* ventanas: cabecera de papel con título y la X; menos aire entre campos */
+body.neo .modal>h3,body.neo .modal>.row:first-child{margin:-22px -22px 14px!important;padding:0 66px 0 22px!important;min-height:60px!important;background:#e2d9c3!important;border-radius:19px 19px 0 0!important;display:flex;align-items:center}
+body.neo .modal-close{top:11px!important;right:13px!important;width:38px!important;height:38px!important;border-radius:50%!important;display:grid;place-items:center}
+body.neo .modal .g{gap:9px!important}
+body.neo .modal label{margin-bottom:3px!important}
+body.neo .modal .mrow{gap:9px!important}
+
+/* fila de abajo: guardar y cancelar son íconos; repetir es un botón con switch adentro */
+body.neo .btn-row{gap:10px!important;margin-top:6px!important;align-items:center!important}
+body.neo .btn-row>.icon-only{flex:none!important;width:50px!important;height:50px!important;min-height:50px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center}
+body.neo .btn-row>.icon-only svg{width:22px;height:22px}
+body.neo .btn-row>.save.icon-only{background:#d9381a!important;color:#fffaf0!important}
+body.neo .btn-row>.btn-cancel.icon-only{background:#efe8d8!important;color:#16130f!important}
+body.neo .btn-row .repeat-btn{flex:1!important;height:50px!important;min-height:50px!important;padding:0 14px!important;justify-content:space-between!important;background:#efe8d8!important}
+body.neo .btn-row .repeat-btn:has(input:checked){background:#efe8d8!important;color:#16130f!important}
+body.neo .btn-row .repeat-btn svg{width:20px!important;height:20px!important}
+/* switch de la marca: pista de papel, perilla crema con sombra dura; encendido en verde */
+body.neo .repeat-btn .sw{position:relative;flex:none;width:44px;height:24px;border-radius:999px;background:#c9bfa6;transition:background .2s}
+body.neo .repeat-btn .sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fffaf0;box-shadow:2px 2px 0 #16130f;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+body.neo .repeat-btn:has(input:checked) .sw{background:#2b6b58}
+body.neo .repeat-btn:has(input:checked) .sw i{transform:translateX(20px)}
+/* círculo de ícono de cada movimiento: sombra dura de tinta */
+body.neo .item-avatar{box-shadow:3px 3px 0 #16130f!important}
+/* textos de cabecera alineados: objetivo, presupuesto y movimientos arrancan en la misma línea vertical */
+body.neo .goal{padding:0 16px 10px!important}
+body.neo .goal-head{margin:0 -16px 8px!important;padding:6px 16px!important}
+body.neo .list .lh{padding-left:16px!important;padding-right:16px!important}
+/* colores de la marca en todo el sistema: ingreso verde, salida roja, deuda amarilla, me deben azul */
+body.neo{--c-ing:#2b6b58;--c-gas:#d9381a;--c-deb:#ffd400;--c-md:#3d7be0;--c-warn:#16130f;--ok:#2b6b58;--rojo:#d9381a;--naranja:#d9381a;--amar:#ffd400;--cal-overdue:#16130f;--cal-overdue-ring:rgba(217,56,26,.45)}
+body.neo .calleg i,body.neo .mlegend i{box-shadow:1.5px 1.5px 0 #16130f}
+body.neo .cdot,body.neo .cdot.od,body.neo .dot{box-shadow:1.5px 1.5px 0 #16130f!important}
+/* los 4 bloques del resumen: más grandes; el número se achica solo si es muy largo */
+body.neo .kpi{padding:10px!important}
+body.neo .kpi .lab{margin:-10px -10px 10px!important;padding:7px 8px!important;font-size:.7rem!important}
+body.neo .kpi .val{font-size:1.15rem!important;padding:3px 0 5px!important;letter-spacing:-.02em!important}
+body.neo .kpi .val[data-len="8"]{font-size:1.02rem!important}
+body.neo .kpi .val[data-len="9"]{font-size:.92rem!important}
+body.neo .kpi .val[data-len="10"]{font-size:.84rem!important}
+body.neo .kpi .val[data-len="11"]{font-size:.76rem!important}
+/* categoría más usada: ícono de la categoría y el nombre chico abajo, sin cortar palabras */
+body.neo .mstat .v{word-break:normal!important;overflow-wrap:normal!important}
+body.neo .mstat-cat{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+body.neo .mstat-cat-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:3px 3px 0 #16130f}
+body.neo .mstat-cat-name{font-size:.7rem;font-weight:800;line-height:1.15;text-align:center;color:#16130f;overflow-wrap:normal;word-break:normal;hyphens:none}
+body.neo .kpi .lab,body.neo .kpi .val{text-align:center!important}
+/* cantidad de movimientos: número dentro de un circulito */
+body.neo #listCount{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#ffe14d;color:#16130f!important;font-size:.78rem;font-weight:800;box-shadow:2px 2px 0 #16130f;align-self:center}
+body.neo #listCount:empty{display:none}
+/* encabezado de la lista: medidas en proporción áurea (1,618) a partir del botón de 46 px:
+   46 botón -> 28 círculo del número (46/1,618) -> 17,6 título (28/1,618); íconos = mitad del botón; separaciones de 10 px */
+body.neo .list .lh{min-height:72px;padding-top:13px!important;padding-bottom:13px!important;gap:10px}
+body.neo .lh-text{align-items:center!important;flex-wrap:nowrap!important;gap:10px!important}
+body.neo #currentViewTitle{font-size:1.1rem!important;font-weight:800!important;line-height:1}
+body.neo #listCount{min-width:28px!important;height:28px!important;font-size:.8rem!important;padding:0 8px!important;line-height:1}
+body.neo .lh-actions{gap:10px!important}
+body.neo .lh-btn{width:46px!important;height:46px!important}
+body.neo .lh-btn svg{width:23px!important;height:23px!important}
+/* encabezado sin botones (Calendario, Métricas, Configuración): 72 / 1,618 = 46 px de alto */
+body.neo .list .lh.compact{min-height:46px!important;padding-top:0!important;padding-bottom:0!important}
+/* calendario: días de la semana en píldoras, números más grandes, mosaicos 30% más altos y círculos un poco más grandes */
+body.neo .calgrid{gap:8px 6px!important}
+body.neo .cw{background:#efe8d8;color:#16130f!important;border-radius:999px;padding:6px 0!important;font-size:.72rem!important;box-shadow:2px 2px 0 #16130f}
+body.neo .cc{aspect-ratio:1/1.3!important}
+body.neo .cnum{font-size:1.05rem!important}
+body.neo .cdot{width:10px!important;height:10px!important}
+body.neo .cdots{gap:4px!important}
+body.neo .calleg i{width:11px!important;height:11px!important}
+body.neo .calgrid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+body.neo .cc{min-width:0;overflow:hidden}
+body.neo .cdue{font-size:.6rem!important;white-space:nowrap}
+/* un solo círculo por tipo y, si hay más de uno, el número adentro */
+body.neo .cdot{width:13px!important;height:13px!important}
+body.neo .cdot.multi{width:19px!important;height:19px!important;display:inline-grid;place-items:center;font-size:.62rem;font-weight:800;line-height:1;color:#fffaf0}
+body.neo .cdot.deuda.multi{color:#16130f}
+body.neo .cdot.od.multi{color:#fffaf0}
+/* badge de fecha de vencimiento: píldora de la marca con sombra dura, junto al ícono de repetir, debajo de la hora */
+body.neo .item-avatar-meta .movement-due{background:#ffd400!important;color:#16130f!important;border:0!important;border-radius:999px!important;padding:2px 8px!important;font-size:.66rem!important;font-weight:800!important;line-height:1.2;box-shadow:2px 2px 0 #16130f}
+body.neo .item-avatar-meta .movement-due.receivable{background:#3d7be0!important;color:#fffaf0!important}
+body.neo .item-avatar-meta .movement-repeat{color:#16130f}
+/* panel de deudas y cobros: tarjetas de papel con sombra dura, sin franja negra; la urgencia se ve en el badge y el texto */
+body.neo .al,body.neo .al.r,body.neo .al.o,body.neo .al.y,body.neo .al.g{
+  background:#efe8d8!important;border:0!important;border-radius:16px!important;box-shadow:3px 3px 0 #16130f!important;padding:12px 14px!important;margin-bottom:12px!important;
+}
+body.neo .al .due-badge{background:#ffd400!important;color:#16130f!important;border:0!important;box-shadow:2px 2px 0 #16130f;font-weight:800;padding:2px 8px!important}
+body.neo .al.r .due-badge{background:#d9381a!important;color:#fffaf0!important}
+body.neo .al.g .due-badge{background:#3d7be0!important;color:#fffaf0!important}
+body.neo .al .when{color:#16130f!important;font-weight:700}
+body.neo .al.r .when{color:#d9381a!important;font-weight:800}
+body.neo .al .amt{color:#16130f!important}
+body.neo .al button{background:#2b6b58!important;color:#fffaf0!important;padding:8px 14px!important;border-radius:999px!important;box-shadow:3px 3px 0 #16130f!important}
+body.neo .al button:hover{background:#ffe14d!important;color:#16130f!important}
+body.neo .al button svg{stroke:currentColor}
+body.neo .alert-head .badge{box-shadow:2px 2px 0 #16130f}
+body.neo .alerts .al{box-shadow:3px 3px 0 #16130f!important}
+/* columna del avatar: ancho fijo; hora y (repetir + fecha) centradas bajo el círculo, sin desbordar */
+body.neo .item{gap:8px!important}
+body.neo .item-avatar-col{width:64px!important;gap:6px!important}
+body.neo .item-avatar-meta{width:64px!important;gap:5px!important;align-items:center!important;overflow:visible}
+body.neo .item-avatar-meta .time{justify-content:center;width:100%}
+body.neo .item-avatar-meta .meta-row{width:100%;justify-content:center!important;gap:4px!important}
+body.neo .item-avatar-meta .movement-repeat svg{width:13px!important;height:13px!important}
+body.neo .item-avatar-meta .movement-due{padding:2px 7px!important;font-size:.64rem!important}
+/* campanita: el contador de avisos se ve completo, con sombra dura */
+body.neo #alertsToggleBtn{overflow:visible!important}
+body.neo .alert-toggle-count{right:-7px!important;top:-7px!important;min-width:22px!important;height:22px!important;background:#d9381a!important;color:#fffaf0!important;border:0!important;box-shadow:2px 2px 0 #16130f;font-size:.7rem!important;z-index:5}
+/* panel de deudas/cobros igual que la lista de movimientos: una sola tarjeta, cabecera de papel y filas planas con línea divisoria */
+body.neo .alerts:not(:has(>.empty-ok)){padding:0!important;overflow:hidden;border:0!important;border-radius:16px!important;background:#fffaf0!important;box-shadow:4px 4px 0 #16130f!important}
+body.neo .alerts .alert-head.combined{background:#e2d9c3!important;margin:0!important;padding:0 16px!important;min-height:46px;display:flex;align-items:center;gap:8px;border-radius:0!important;font-size:1.05rem}
+body.neo .alerts .al,body.neo .alerts .al.r,body.neo .alerts .al.o,body.neo .alerts .al.y,body.neo .alerts .al.g{
+  background:transparent!important;box-shadow:inset 0 -2px 0 #e9e4d8!important;border-radius:0!important;margin:0!important;padding:12px 16px!important;
+}
+body.neo .alerts .alert-section:last-child .al:last-child{box-shadow:none!important}
+/* hora y fecha en píldoras gemelas: misma altura, mismo ancho mínimo, ícono adentro (reloj / repetir) */
+body.neo .item-avatar-meta .time,body.neo .item-avatar-meta .movement-due{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:4px;min-width:60px;height:21px;padding:0 8px!important;border-radius:999px!important;
+  font-size:.66rem!important;font-weight:800!important;line-height:1;box-shadow:2px 2px 0 #16130f;white-space:nowrap;width:auto!important;
+}
+body.neo .item-avatar-meta .time{background:#efe8d8;color:#16130f!important}
+body.neo .item-avatar-meta .time svg,body.neo .item-avatar-meta .movement-due svg{width:11px!important;height:11px!important;flex:none}
+body.neo .item-avatar-meta .movement-due.repeat-only{min-width:60px}
+/* deudas: el subtítulo baja un poco y se aclara; el tilde de "Pagué" más grueso */
+body.neo .alerts .al .when{display:block;margin-top:5px!important;color:#7a7261!important;font-weight:600!important}
+body.neo .alerts .al.r .when{color:#d9381a!important;font-weight:700!important}
+body.neo .alerts .al button svg{stroke-width:3.4!important;width:15px;height:15px}
+/* deudas: el monto siempre en la misma columna y el botón es solo el tilde, así el título tiene más lugar */
+body.neo .alerts .al{display:flex!important;align-items:center;gap:10px!important}
+body.neo .alerts .al>div:first-child{flex:1 1 auto;min-width:0}
+body.neo .alerts .al .amt{flex:none;width:92px;text-align:right}
+body.neo .alerts .al button{flex:none;width:44px!important;height:44px!important;padding:0!important;font-size:0!important;display:flex!important;align-items:center;justify-content:center;gap:0!important;border-radius:50%!important}
+body.neo .alerts .al button svg{width:20px!important;height:20px!important;stroke-width:3.4!important}
+/* diámetro de los botones redondos de acción: el mismo del botón de opciones del objetivo (34 px) para tilde de pagar, lupa y más */
+body.neo .lh-btn{width:34px!important;height:34px!important}
+body.neo .lh-btn svg{width:17px!important;height:17px!important}
+body.neo .list .lh{min-height:56px!important;padding-top:11px!important;padding-bottom:11px!important}
+body.neo .list .lh.compact{min-height:46px!important;padding-top:0!important;padding-bottom:0!important}
+body.neo .alerts .al button{width:34px!important;height:34px!important}
+body.neo .alerts .al button svg{width:16px!important;height:16px!important}
+body.neo .alerts .al .amt{width:96px}
+body.neo .kpi .val{display:flex!important;justify-content:center;align-items:center;padding-left:0!important;padding-right:0!important;text-indent:0;letter-spacing:0!important}
+/* calendario: mosaicos más altos; los días sin movimientos van en gris; los huecos antes del día 1 no se dibujan */
+body.neo .cc{aspect-ratio:1/1.65!important;overflow:hidden}
+body.neo .cdots{gap:4px!important;align-content:flex-start}
+body.neo .cc:not(.has):not(.empty):not(.today){background:#e2d9c3!important;box-shadow:2px 2px 0 rgba(22,19,15,.55)!important;color:#5f5849}
+body.neo .cc:not(.has):not(.empty):not(.today) .cnum{color:#7a7261!important}
+body.neo .cc.empty{background:transparent!important;box-shadow:none!important}
+/* contador de movimientos: mismo pin que el de las deudas (círculo chico, número en negrita, sombra dura), en amarillo */
+body.neo #listCount{display:inline-flex!important;align-items:center;justify-content:center;min-width:22px!important;height:22px!important;padding:0!important;text-align:center;font-size:.7rem!important;font-weight:800!important;background:#ffe14d!important;color:#16130f!important;border:0!important;box-shadow:2px 2px 0 #16130f!important;line-height:1}
+body.neo #listCount.wide{padding:0 8px!important}
+/* lista de movimientos más baja: monto con editar/borrar debajo, a la derecha y centrado con el ícono y el título */
+body.neo .item{align-items:flex-start!important}
+body.neo .item-body{align-self:flex-start;min-height:42px;justify-content:center;margin-top:0!important}
+body.neo .item-amt-col{flex-direction:column!important;align-items:flex-end!important;justify-content:center;gap:5px;align-self:flex-start!important;margin-top:-9px!important;padding-left:8px}
+body.neo .item-amt-col .item-foot{margin-top:0!important}
+body.neo .item-amt-col .acts{margin-left:0!important;gap:8px!important}
+body.neo .item{padding-top:16px!important;padding-bottom:14px!important}
+body.neo .item-amt-col .amt{line-height:1.1}
+/* lista de movimientos: cada día es su propia tarjeta y entre una y otra se ve la colchoneta de fondo */
+body.neo .list.split{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+body.neo .list.split>.lh{background:#e2d9c3!important;border-radius:16px!important;box-shadow:4px 4px 0 #16130f;margin-bottom:16px}
+body.neo .list.split #searchBar.active{background:#fffaf0;border-radius:16px;box-shadow:4px 4px 0 #16130f;margin-bottom:16px}
+body.neo .list.split .day-group,body.neo .list.split .empty-card{background:#fffaf0;border-radius:16px;box-shadow:4px 4px 0 #16130f;margin-bottom:16px;overflow:hidden}
+/* encabezado de cada día: la misma cinta de papel que los demás encabezados (46 px, título 1,1 rem) */
+body.neo .day-group .date-sep{margin:0 0 2px!important;padding:0 16px!important;min-height:46px;display:flex;align-items:center;background:#e2d9c3!important;border-radius:0!important;box-shadow:none!important;font-size:1.1rem!important;font-weight:800!important;color:#16130f!important}
+body.neo .day-group .item:last-child{box-shadow:none!important;border-bottom:0!important}
+/* días de los meses vecinos para completar la semana: en gris, apagados y sin acción */
+body.neo .cc.out{background:#ebe4d1!important;box-shadow:2px 2px 0 rgba(22,19,15,.3)!important;opacity:1!important;pointer-events:none}
+body.neo .cc.out .cnum{color:#b4ac97!important}
+/* botón de repetir: del ancho justo de su ícono y el switch */
+body.neo .btn-row .repeat-btn{flex:none!important;width:auto!important;min-width:0!important;padding:0 14px!important;gap:12px!important;justify-content:center!important}
+/* etiquetas de los formularios: texto normal, sin mayúsculas; categoría a todo el ancho cuando no hay facturación */
+body.neo label,body.neo .modal label,body.neo .fijo-chk{text-transform:none!important;letter-spacing:0!important}
+body.neo .modal label{font-size:.86rem!important;font-weight:800!important;color:#5f5849!important;margin-bottom:4px!important}
+body.neo .modal label.fijo-chk{color:#16130f!important}
+body.neo .mrow:has(#eFiscalWrap[style*="none"]){grid-template-columns:1fr!important}
+body.neo .mrow:has(#mFiscalWrap[style*="none"]){grid-template-columns:1fr!important}
+/* las etiquetas arrancan sobre la curva de la píldora, no afuera */
+body.neo .modal label:not(.fijo-chk){padding-left:16px}
+body.neo .btn-row .repeat-btn{margin-left:auto!important}
+/* separación uniforme de 18 px entre bloques grandes (la misma de los 4 bloques con el Objetivo) */
+body.neo .daily-budget-card{margin-bottom:18px!important}
+body.neo .alerts.open{margin-bottom:18px!important}
+body.neo .goal{margin-bottom:18px!important}
+/* deuda señalada: tres pulsaciones con el amarillo de la marca y el contorno de tinta */
+@keyframes brandPulse{0%,100%{background-color:transparent;box-shadow:inset 0 0 0 0 #16130f}50%{background-color:#ffe14d;box-shadow:inset 0 0 0 3px #16130f}}
+body.neo .item.movement-focus{animation:brandPulse 1.15s ease-in-out 3}
+body.neo .item.movement-focus::before{display:none!important}
+/* simetría: la colchoneta cubre todo y se centra; nada se desborda a los costados */
+html:has(body.neo){
+  background-color:#2b6b58;
+  background-image:linear-gradient(rgba(255,250,240,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,250,240,.16) 1px,transparent 1px),linear-gradient(rgba(255,250,240,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,250,240,.08) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  background-position:center top;background-attachment:fixed;
+}
+body.neo{background:transparent!important}
+body.neo{overflow-x:clip}
+body.neo::before,body.neo::after{display:none!important}
+
+/* avisos: si solo dice "estás al día", una sola tarjeta (sin cuadro dentro de cuadro) */
+body.neo .alerts:has(>.empty-ok){padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+
+/* texto "Hecho por" y botones flotantes no se pisan */
+body.neo .app-credit{padding-bottom:84px}
+
+/* barra inferior: cuatro celdas iguales, nada se asoma ni se superpone */
+body.neo .app-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;padding-left:12px!important;padding-right:12px!important;overflow:hidden!important}
+body.neo .app-nav-item,body.neo .app-nav-item:hover,body.neo .app-nav-item:active,body.neo .app-nav-item.on{box-shadow:none!important;transform:none!important;min-width:0;max-width:100%}
+body.neo .app-nav-item:hover{background:#efe8d8!important}
+body.neo .app-nav-item.on:hover{background:#d9381a!important}
+
+/* métricas: tres datos en fila, sin cintas de color arriba, texto corto */
+body.neo .mstats{gap:8px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.neo .mstat,body.neo .mstat:nth-child(1),body.neo .mstat:nth-child(2),body.neo .mstat:nth-child(3){
+  box-shadow:3px 3px 0 #16130f!important;border-top:0!important;padding:12px 8px!important;text-align:center;
+}
+body.neo .mstat .l{text-transform:none!important;letter-spacing:0!important;font-size:.72rem!important;line-height:1.2;color:#5f5849!important;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+body.neo .mstat .v{font-size:1rem!important;margin-top:6px!important;word-break:break-word}
+body.neo .mh{font-weight:800!important;font-size:1.05rem!important;text-transform:none!important}
+
+/* resumen anual: dos totales y doce mosaicos cuadrados */
+body.neo .year-summary{border:0!important;margin-top:24px!important;padding-top:0!important}
+body.neo .year-summary-head{display:grid!important;grid-template-columns:1fr;gap:10px!important}
+body.neo .year-summary-head>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;align-items:stretch!important}
+body.neo .year-summary-total{background:#efe8d8;border-radius:16px;padding:10px 12px;text-align:left!important}
+body.neo .year-summary-total .l,body.neo .year-summary-stat .l{text-transform:none!important;letter-spacing:0!important;font-size:.75rem!important;color:#5f5849!important}
+body.neo .year-summary-total .v{font-size:1.15rem!important}
+body.neo .year-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin-top:4px}
+body.neo .year-month{
+  aspect-ratio:1/1;min-height:0!important;padding:6px 4px!important;border:0!important;border-radius:12px!important;
+  background:#fffaf0!important;box-shadow:3px 3px 0 #16130f!important;
+  align-items:center!important;justify-content:center!important;text-align:center!important;gap:3px!important;overflow:hidden;
+}
+body.neo .year-month:hover{background:#ffe14d!important}
+body.neo .year-month.selected{background:#ffe14d!important;padding:6px 4px!important;box-shadow:0 0 0 2px #fffaf0,4px 4px 0 2px #16130f!important}
+body.neo .year-month.empty{background:#fffaf0!important;box-shadow:3px 3px 0 #16130f!important}
+body.neo .year-month.empty .year-month-name{color:#5f5849!important}
+body.neo .year-month-name{text-transform:none!important;letter-spacing:0!important;font-size:.85rem!important;color:#16130f!important;font-weight:800!important}
+body.neo .year-month.selected .year-month-name{color:#16130f!important}
+body.neo .year-month-value{font-size:.66rem!important;line-height:1.1!important;white-space:nowrap}
+body.neo .year-month-ing{font-size:.66rem!important;line-height:1.1!important;white-space:nowrap}
+body.neo .year-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+body.neo .year-summary-stat{background:#efe8d8!important;border:0!important;border-radius:16px!important;padding:10px 8px!important;text-align:center}
+body.neo .year-summary-stat .v{font-size:.85rem!important}
+
+/* configuración: cada grupo es una sola tarjeta de papel; las filas son planas y se separan con una línea */
+body.neo .settings-group-label{text-transform:none!important;letter-spacing:0!important;font-size:.85rem!important;font-weight:800!important;color:#16130f!important;margin-left:6px!important}
+body.neo .settings-card{background:#efe8d8!important;box-shadow:none!important;border-radius:16px!important}
+body.neo .settings-row,body.neo .settings-fold-panel>button{
+  background:transparent!important;box-shadow:none!important;border-radius:0!important;border:0!important;
+}
+body.neo .settings-row:not(:last-child){box-shadow:inset 0 -2px 0 #fffaf0!important}
+body.neo .settings-row:hover,body.neo .settings-row:active,body.neo .settings-fold-panel>button:hover,body.neo .settings-fold-panel>button:active{
+  background:#ffe14d!important;transform:none!important;box-shadow:none!important;
+}
+body.neo .settings-row:not(:last-child):hover{box-shadow:inset 0 -2px 0 #fffaf0!important}
+body.neo .settings-fold-panel{gap:10px!important;padding:10px 12px 14px!important;box-shadow:inset 0 2px 0 #fffaf0}
+body.neo .settings-fold-panel>button{background:#fffaf0!important;border-radius:999px!important;box-shadow:3px 3px 0 #16130f!important;padding:11px 16px!important}
+body.neo .settings-fold-panel>button:hover,body.neo .settings-fold-panel>button:active{background:#ffe14d!important;box-shadow:3px 3px 0 #16130f!important;transform:translate(-1px,-1px)!important}
+body.neo .settings-fold-panel>button:active{transform:translate(2px,2px)!important;box-shadow:0 0 0 #16130f!important}
+
+body.neo .ov{background:rgba(22,19,15,.6)!important}
+body.neo ::selection{background:#ffe14d;color:#16130f}
+body.neo::-webkit-scrollbar-thumb,body.neo *::-webkit-scrollbar-thumb{background:#d9381a;border:0;border-radius:999px}
+body.neo::-webkit-scrollbar-track{background:#2b6b58}
+body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
+</style>
 </head>
 <body>
 <div class="blob-shape blob-shape-1" aria-hidden="true"></div>
@@ -1777,11 +2288,11 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
     <div class="themewrap">
       <button class="themebtn" id="themeBtn" onclick="toggleThemeMenu(event)" title="Tema"></button>
       <div class="thememenu" id="themeMenu">
+        <button data-theme="neo" onclick="setTheme('neo')"><span class="sw neo-sw" style="background:linear-gradient(135deg,#d9381a 0 50%,#ffe14d 50% 100%);box-shadow:2px 2px 0 #000"></span>Kyro Neo<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
         <button data-theme="light" onclick="setTheme('light')"><span class="sw" style="background:linear-gradient(135deg,#e7ebff,#cdd6ff)"></span>Claro<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
         <button data-theme="dark" onclick="setTheme('dark')"><span class="sw" style="background:#0b1022"></span>Oscuro<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
         <button data-theme="win" onclick="setTheme('win')"><span class="sw" style="background:#0000aa"></span>Windows<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
         <button data-theme="matrix" onclick="setTheme('matrix')"><span class="sw matrix-sw" style="background:#000;box-shadow:inset 0 0 0 1px #00ff41"></span>Matrix<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
-        <button data-theme="neo" onclick="setTheme('neo')"><span class="sw neo-sw" style="background:linear-gradient(135deg,#89cff0 0 50%,#c1efb4 50% 100%);box-shadow:2px 2px 0 #000"></span>Neo<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
         <button data-theme="blob" onclick="setTheme('blob')"><span class="sw blob-sw" style="background:linear-gradient(135deg,#3b3b5c 0 36%,#f5f1e6 36% 68%,#f9a63d 68% 100%)"></span>Blob<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
         <button data-theme="mosca" onclick="setTheme('mosca')"><span class="sw mosca-sw"></span>Mosca<span class="chk"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button>
       </div>
@@ -1814,12 +2325,9 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
     <div class="goal-head-top">
       <span style="font-weight:800">Objetivo de ingresos</span>
       <div class="goal-menu-wrap">
-        <button class="goal-more" type="button" onclick="toggleGoalMenu(event)" title="Opciones del objetivo" aria-label="Opciones del objetivo">
-          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+        <button class="goal-more" type="button" onclick="playAppSound('action');openGoalEdit()" title="Editar objetivo" aria-label="Editar objetivo">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         </button>
-        <div class="goal-menu" id="goalMenu">
-          <button type="button" onclick="openGoalEdit()"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Editar</button>
-        </div>
       </div>
     </div>
     <span class="sub" id="goalTxt"></span>
@@ -1828,10 +2336,13 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
 </div>
 <div class="daily-budget-card" id="dailyBudgetCard"></div>
 
-<div class="list">
+<div class="list split">
   <div class="lh app-section-head">
-    <span id="currentViewTitle">Lista de movimientos</span>
-    <span class="sub" id="listCount"></span>
+    <div class="lh-text"><span id="currentViewTitle">Movimientos</span><span class="sub" id="listCount"></span></div>
+    <div class="lh-actions" id="lhActions">
+      <button type="button" class="lh-btn" id="searchToggle" aria-label="Buscar movimientos" title="Buscar" onclick="toggleSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <button type="button" class="lh-btn" id="lhAdd" aria-label="Cargar movimiento" title="Cargar movimiento" onclick="playAppSound('action');openQuickAdd()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+    </div>
   </div>
   <div id="searchBar">
     <div class="search-wrap">
@@ -1949,19 +2460,19 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
 </footer>
 
 <nav class="app-bottom-nav" id="appBottomNav" aria-label="Navegación principal">
-  <button type="button" id="navList" class="app-nav-item on" data-view="list" onclick="playAppSound('nav');navigateApp('list')">
+  <button type="button" id="navList" aria-label="Lista" title="Lista" class="app-nav-item on" data-view="list" onclick="playAppSound('nav');navigateApp('list')">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
     <span>Lista</span>
   </button>
-  <button type="button" id="navCal" class="app-nav-item" data-view="cal" onclick="playAppSound('nav');navigateApp('cal')">
+  <button type="button" id="navCal" aria-label="Calendario" title="Calendario" class="app-nav-item" data-view="cal" onclick="playAppSound('nav');navigateApp('cal')">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
     <span>Calendario</span>
   </button>
-  <button type="button" id="navMet" class="app-nav-item" data-view="met" onclick="playAppSound('nav');navigateApp('met')">
+  <button type="button" id="navMet" aria-label="Métricas" title="Métricas" class="app-nav-item" data-view="met" onclick="playAppSound('nav');navigateApp('met')">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-3"/></svg>
     <span>Métricas</span>
   </button>
-  <button type="button" id="navSettings" class="app-nav-item" data-view="settings" onclick="playAppSound('nav');navigateApp('settings')">
+  <button type="button" id="navSettings" aria-label="Configuración" title="Configuración" class="app-nav-item" data-view="settings" onclick="playAppSound('nav');navigateApp('settings')">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
     <span>Configuración</span>
   </button>
@@ -2121,7 +2632,7 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
       </div>
       <div class="g">
         <div class="mrow">
-          <div><label>Monto $</label><input id="mMonto" class="money-input" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div><label>Monto</label><input id="mMonto" class="money-input" type="text" inputmode="numeric" autocomplete="off"></div>
           <div><label>Categoría</label><select id="mCat"></select></div>
         </div>
         <div><label>Descripción</label><input id="mDesc"></div>
@@ -2176,7 +2687,7 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
     <h3>Editar movimiento</h3>
     <div class="g">
       <div class="mrow">
-        <div><label>Monto $</label><input id="eMonto" class="money-input" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div><label>Monto</label><input id="eMonto" class="money-input" type="text" inputmode="numeric" autocomplete="off"></div>
         <div><label>Tipo</label><select id="eTipo" onchange="setEditTipo(this.value)">
           <option value="ingreso">Ingreso</option><option value="gasto">Gasto</option><option value="deuda">Deuda</option><option value="medeben">Me deben</option>
         </select></div>
@@ -2186,10 +2697,13 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
         <div><label>Categoría</label><select id="eCat"></select></div>
         <div class="fiscal-inline" id="eFiscalWrap" style="display:none"><label>Facturación</label><select id="eFiscal"><option value="negro">En negro</option><option value="blanco">En blanco</option></select></div>
       </div>
+      <div class="movement-datetime" id="eMovementDateTime">
+        <div><label>Fecha del movimiento</label><input id="eFechaMov" type="date"></div>
+        <div><label>Hora</label><input id="eHoraMov" type="time" step="60"></div>
+      </div>
       <div class="mrow">
         <div id="eVencWrap"><label>Vencimiento</label><input id="eVenc" type="date"></div>
       </div>
-      <label class="fijo-chk"><input type="checkbox" id="eRepeat" onchange="toggleEditRepeat()"> <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Repetir todos los meses</label>
       <div class="opts-panel" id="eRepeatPanel" style="display:none">
         <div><label>Día del mes</label><input id="eRepeatDay" type="number" min="1" max="31" placeholder="10"></div>
         <div id="eRepeatScopeWrap">
@@ -2202,8 +2716,11 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
         <div class="service-link-field"><label>Enlace del servicio (opcional)</label><input id="eServiceLink" type="url" inputmode="url" autocomplete="url" placeholder="https://sitio-del-servicio.com"></div>
         <div class="opts-hint sub" style="grid-column:1/-1">Podés cambiar el monto, nombre, categoría y día de renovación sin volver a crear el servicio.</div>
       </div>
-      <button class="save" onclick="saveEdit()">Guardar cambios</button>
-      <button type="button" onclick="document.getElementById('ov').classList.remove('show')" style="margin-top:8px;padding:12px;width:100%;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:.9rem;cursor:pointer">Cancelar</button>
+      <div class="btn-row">
+        <button class="save icon-only" type="button" onclick="saveEdit()" title="Guardar cambios" aria-label="Guardar cambios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+        <button type="button" class="btn-cancel icon-only" onclick="document.getElementById('ov').classList.remove('show')" title="Cancelar" aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <label class="fijo-chk repeat-btn" title="Repetir todos los meses"><input type="checkbox" id="eRepeat" onchange="toggleEditRepeat()" aria-label="Repetir todos los meses"> <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> <span class="sw" aria-hidden="true"><i></i></span></label>
+      </div>
     </div>
   </div>
 </div>
@@ -2211,9 +2728,9 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
 <!-- MODAL OBJETIVO -->
 <div class="ov" id="ovGoal">
   <div class="modal">
-    <h3><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-6"/></svg> Editar objetivo de ingresos</h3>
+    <h3><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-6"/></svg> Objetivo de ingresos</h3>
     <div class="g">
-      <div><label>Objetivo $</label><input id="goalMinInput" class="money-input" type="text" inputmode="numeric" autocomplete="off"></div>
+      <div><label>Objetivo</label><input id="goalMinInput" class="money-input" type="text" inputmode="numeric" autocomplete="off"></div>
       <button class="save" type="button" onclick="saveGoalEdit()">Guardar objetivo</button>
     </div>
   </div>
@@ -2230,7 +2747,7 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
     <button data-t="medeben" onclick="setTipo('medeben')"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Me deben</button>
   </div>
   <div class="formgrid">
-    <div><label>Monto $</label><input id="fMonto" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0" onkeydown="if(event.key==='Enter')addMov()"></div>
+    <div><label>Monto</label><input id="fMonto" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0" onkeydown="if(event.key==='Enter')addMov()"></div>
     <div><label>Descripción</label><input id="fDesc" placeholder="ej: Alquiler, Changa, Edea…" oninput="autoCat()" onkeydown="if(event.key==='Enter')addMov()"></div>
     <div>
       <label>Categoría</label>
@@ -2261,7 +2778,6 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
   </div>
 
   <div class="opts-row">
-    <label class="fijo-chk"><input type="checkbox" id="fRepeat" onchange="toggleOpts('repeat')"> <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Repetir todos los meses</label>
     <label class="fijo-chk"><input type="checkbox" id="fCuotas" onchange="toggleOpts('cuotas')"> <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v20l3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2Z"/><path d="M9 9h6"/><path d="M9 13h6"/></svg> En cuotas</label>
   </div>
   <div class="opts-panel" id="repeatPanel" style="display:none">
@@ -2275,7 +2791,10 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
     <div class="opts-hint sub" id="cuotasHint" style="grid-column:1/-1">El monto se divide en partes iguales, una por mes.</div>
   </div>
 
-  <button class="bigadd" id="bigAddBtn" style="margin-top:14px" onclick="addMov()">Agregar</button>
+  <div class="btn-row" style="margin-top:14px">
+    <button class="bigadd" id="bigAddBtn" onclick="addMov()">Agregar</button>
+    <label class="fijo-chk repeat-btn" title="Repetir todos los meses"><input type="checkbox" id="fRepeat" onchange="toggleOpts('repeat')" aria-label="Repetir todos los meses"> <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> <span class="sw" aria-hidden="true"><i></i></span></label>
+  </div>
 </div>
   </div>
 </div>
@@ -2320,9 +2839,10 @@ body.blob .monthly-pdf-modal .monthly-save-reminder{background:#3b3b5c!important
 const APP_SOUND_FILES={
   movement:'assets/sounds/movement-added.mp3',
   action:'assets/sounds/action-open.mp3',
-  nav:'assets/sounds/navigation.mp3'
+  nav:'assets/sounds/navigation.mp3',
+  delete:'assets/sounds/delete.wav'
 };
-const APP_SOUND_VOLUME={movement:.82,action:.68,nav:.68};
+const APP_SOUND_VOLUME={movement:.82,action:.68,nav:.68,delete:.7};
 const appSoundPools={};
 function buildAppSoundPool(name){
   const src=APP_SOUND_FILES[name];
@@ -2768,8 +3288,10 @@ function initLocalNotifications(){
     }else if((extra.kind==='debtReminder'||extra.kind==='debt'||extra.kind==='receivable')&&extra.movementId){
       setTimeout(()=>{
         navigateApp('list');
-        openEdit(extra.movementId);
-      },150);
+        focusMovement(extra.movementId);
+      },250);
+    }else if(extra.kind==='inactivity'){
+      setTimeout(()=>{navigateApp('list');openQuickAdd();},250);
     }else if(extra.kind==='monthly'){
       setTimeout(()=>navigateApp('met'),150);
     }
@@ -3542,11 +4064,11 @@ function saveDailyBudget(){
 function renderDailyBudget(selectedMonth){
   const card=$('#dailyBudgetCard');if(!card)return;
   const snapshot=dailyBudgetSnapshot();
-  const visible=snapshot.limit>0&&selectedMonth===todayYM();
+  const visible=snapshot.limit>0&&selectedMonth===todayYM()&&view==='list';
   card.classList.toggle('show',visible);card.classList.toggle('over',visible&&snapshot.remaining<0);
   if(!visible){card.innerHTML='';return;}
   const value=snapshot.remaining>=0?money(snapshot.remaining):'−'+money(Math.abs(snapshot.remaining));
-  card.innerHTML='<div class="daily-copy"><div class="daily-title">Disponible hoy</div><div class="daily-detail">Gastaste '+money(snapshot.spent)+' de '+money(snapshot.limit)+'</div></div><div class="daily-value">'+value+'</div>';
+  card.innerHTML='<div class="daily-top"><div class="daily-title">Presupuesto diario</div><div class="daily-side"><div class="daily-value">'+value+'</div></div></div><div class="daily-bar"><i style="width:'+Math.min(100,Math.round(snapshot.spent/snapshot.limit*100))+'%"></i></div><div class="daily-foot"><span>'+money(snapshot.spent)+'</span><span>'+money(snapshot.limit)+'</span></div>';
 }
 function openQuickAdd(){
   updateFiscalUI();
@@ -3563,8 +4085,7 @@ function openSettings(){
   updateFeaturesUI();
   updateDailyBudgetSettings();
   setView('settings');
-  const list=document.querySelector('.list');
-  if(list)list.scrollIntoView({behavior:'smooth',block:'start'});
+  window.scrollTo({top:0,behavior:'smooth'});
   maybeShowSettingsOnboarding();
 }
 function closeSettings(){if(view==='settings')setView('list');}
@@ -3765,7 +4286,7 @@ function autoAcreditarMeDeben(){
 
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
-const money=n=>'$'+Math.round(n||0).toLocaleString('es-AR');
+const money=n=>{const v=Math.round(n||0);return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('es-AR');};
 function todayYM(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function todayISO(){const d=new Date();return iso(d)}
 function nowStamp(){const d=new Date();return todayISO()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')}
@@ -3937,7 +4458,9 @@ function daysUntil(s){
   const t=new Date(todayISO()+'T00:00:00'); const v=new Date(s+'T00:00:00');
   return Math.round((v-t)/86400000);
 }
+function moneyShort(n){const a=Math.abs(n);const f=x=>String(Math.round(x*10)/10).replace('.',',');if(a>=1000000)return '$'+f(n/1000000)+'M';if(a>=10000)return '$'+Math.round(n/1000)+'k';return money(n);}
 function labelMonth(ym){const p=ym.split('-');return MESES[+p[1]-1]+' '+p[0]}
+function shortMonth(ym){const p=ym.split('-');return MESES[+p[1]-1].slice(0,3)+' '+p[0]}
 function addMonthsYM(ym,delta){
   const p=ym.split('-').map(Number);
   const d=new Date(p[0],p[1]-1+delta,1);
@@ -4477,7 +5000,7 @@ function refreshCatSelects(){
     const el=$(pair[0]);if(!el)return;const current=el.value;fillCats(pair[0],pair[1]);if(current&&hasOption(pair[0],current))el.value=current;
   });
 }
-let theme=localStorage.getItem('bois_theme')||'light';
+let theme=localStorage.getItem('bois_theme')||'neo';
 if(theme==='organic'){theme='blob';localStorage.setItem('bois_theme','blob');}
 const ICsun='<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg>';const ICmoon='<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const ICwin='<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 8h18"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>';
@@ -4790,7 +5313,7 @@ function applyTheme(){
   const b=document.getElementById('themeBtn');
   if(b)b.innerHTML = theme==='dark'?ICmoon : theme==='win'?ICwin : theme==='matrix'?ICmatrix : theme==='neo'?ICneo : theme==='blob'?ICblob : theme==='mosca'?ICmosca : ICsun;
   document.querySelectorAll('#themeMenu button').forEach(x=>x.classList.toggle('active',x.dataset.theme===theme));
-  const themeLabels={light:'Claro',dark:'Oscuro',win:'Windows',matrix:'Matrix',neo:'Neo',blob:'Blob',mosca:'Mosca'};
+  const themeLabels={light:'Claro',dark:'Oscuro',win:'Windows',matrix:'Matrix',neo:'Kyro Neo',blob:'Blob',mosca:'Mosca'};
   const themeRow=document.getElementById('themeStatusTxt');
   if(themeRow)themeRow.textContent=themeLabels[theme]||'Claro';
   try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.Downloads)Capacitor.Plugins.Downloads.setWidgetTheme({theme:theme||'light'});}catch(e){}
@@ -4873,13 +5396,12 @@ function navigateApp(dest){
     return;
   }
   setView(dest);
-  const list=document.querySelector('.list');
-  if(list)list.scrollIntoView({behavior:'smooth',block:'start'});
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 function setView(v){
   view=v;
   const title=document.getElementById('currentViewTitle');
-  if(title)title.textContent=v==='list'?'Lista de movimientos':v==='cal'?'Calendario':v==='met'?'Métricas':'Configuración';
+  if(title)title.textContent=v==='list'?'Movimientos':v==='cal'?'Calendario':v==='met'?'Métricas':'Configuración';
   $('#items').style.display=v==='list'?'block':'none';
   $('#calendar').style.display=v==='cal'?'block':'none';
   $('#calleg').style.display=v==='cal'?'flex':'none';
@@ -4888,6 +5410,12 @@ function setView(v){
   if(settingsPage)settingsPage.style.display=v==='settings'?'block':'none';
   const count=$('#listCount');
   if(count)count.style.display=v==='settings'?'none':'';
+  const lhBar=document.querySelector('.list .lh');if(lhBar)lhBar.classList.toggle('compact',v!=='list');
+  const listBox=document.querySelector('.list');if(listBox)listBox.classList.toggle('split',v==='list');
+  const alertsBox=$('#alerts');if(alertsBox)alertsBox.style.display=v==='list'?'':'none';
+  const kpiCards=$('#cards'),goalBox=document.querySelector('.goal');
+  if(kpiCards)kpiCards.style.display=v==='list'?'':'none';
+  if(goalBox)goalBox.style.display=v==='list'?'':'none';
   updateBottomNav(v);
   updateSearchBar();
   render();
@@ -4958,6 +5486,7 @@ function addMov(){
 function togglePago(mid){
   const m=state.movs.find(x=>x.id===mid);
   m.estado=m.estado==='pago'?'impago':'pago';
+  playAppSound(m.estado==='pago'?'movement':'nav');
   save();render();
 }
 function delMov(mid){
@@ -4968,11 +5497,13 @@ function delMov(mid){
     ov.classList.add('show');
     $('#delFijoSolo').onclick=function(){
       ov.classList.remove('show');
+      playAppSound('delete');
       state.movs=state.movs.filter(x=>x.id!==mid);
       save();buildMonths();render();
     };
     $('#delFijoTodos').onclick=function(){
       ov.classList.remove('show');
+      playAppSound('delete');
       const fijoId=m.fijoId||'';
       const fromYm=monthKey(m.venc||m.fecha);
       state.movs=state.movs.filter(x=>{
@@ -4991,6 +5522,7 @@ function delMov(mid){
   ov2.classList.add('show');
   $('#delNormalSi').onclick=function(){
     ov2.classList.remove('show');
+    playAppSound('delete');
     state.movs=state.movs.filter(x=>x.id!==mid);save();buildMonths();render();
   };
 }
@@ -5034,6 +5566,14 @@ function safeDayForMonth(ym,day){
   return Math.min(Math.max(1,day),new Date(y,mo,0).getDate());
 }
 function recurringBaseType(t){return (t==='ingreso'||t==='medeben')?'ingreso':'gasto';}
+function wrapMoneyInputs(){
+  document.querySelectorAll('input.money-input').forEach(inp=>{
+    if(inp.parentElement&&inp.parentElement.classList.contains('money-wrap'))return;
+    const w=document.createElement('span');w.className='money-wrap';
+    inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+  });
+}
+wrapMoneyInputs();
 function openEdit(mid){
   editId=mid;const m=state.movs.find(x=>x.id===mid);
   const fijo=findFijoForMov(m);
@@ -5041,6 +5581,7 @@ function openEdit(mid){
   fillCats('#eCat',m.tipo);
   if(hasOption('#eCat',m.cat))$('#eCat').value=m.cat;
   else setSelectDefault('#eCat',m.tipo);
+  setMovementDateTimeFields('e',dateOnly(m.fecha||'')||todayISO(),timeOnly(m.fecha||'')||currentHHMM());
   $('#eVenc').value=dateOnly(m.venc||'');
   $('#eVencWrap').style.display=(m.tipo==='deuda'||m.tipo==='medeben')?'block':'none';
   $('#eRepeat').checked=!!(fijo||m.fijo);
@@ -5073,6 +5614,7 @@ function saveEdit(){
   if(rawServiceLink&&!newServiceLink){alert('Ingresá un enlace válido, por ejemplo https://sitio.com');$('#eServiceLink').focus();return;}
 
   m.monto=amount;m.tipo=newTipo;m.desc=newDesc;m.cat=newCat;m.fiscal=newFiscal;
+  if($('#eFechaMov')&&$('#eFechaMov').value)m.fecha=movementStampFromFields('e');
   m.venc=(newTipo==='deuda'||newTipo==='medeben')?$('#eVenc').value:'';
   if(newTipo==='ingreso'||newTipo==='gasto')m.estado='pago';
   else if(oldTipo==='ingreso'||oldTipo==='gasto')m.estado='impago';
@@ -5508,7 +6050,10 @@ function toggleMic(){
 function toggleAlertsPanel(){
   const panel=$('#alerts'),button=$('#alertsToggleBtn');
   if(!panel||!button)return;
-  const open=!panel.classList.contains('open');
+  const fromOtherTab=view!=='list';
+  if(fromOtherTab){setView('list');window.scrollTo({top:0,behavior:'smooth'});}
+  const open=fromOtherTab?true:!panel.classList.contains('open');
+  playAppSound(open?'action':'nav');
   panel.classList.toggle('open',open);
   button.classList.toggle('active',open);
   button.setAttribute('aria-expanded',open?'true':'false');
@@ -5528,7 +6073,7 @@ function focusMovement(mid){
     if(!target)return;
     target.classList.remove('movement-focus');void target.offsetWidth;target.classList.add('movement-focus');
     target.scrollIntoView({behavior:'smooth',block:'center'});
-    setTimeout(()=>target.classList.remove('movement-focus'),3400);
+    setTimeout(()=>target.classList.remove('movement-focus'),3700);
   },80);
 }
 
@@ -5560,8 +6105,9 @@ function render(){
   }
   cardsHtml +=
     '<div class="kpi bal '+(bal>=0?'pos':'neg')+'"><div class="lab">Balance</div><div class="val">'+money(bal)+'</div></div>'+
-    '<div class="kpi deb"><div class="lab">Falta pagar</div><div class="val">'+money(restante)+'</div></div>';
+    '<div class="kpi deb"><div class="lab">Deuda</div><div class="val">'+money(restante)+'</div></div>';
   $('#cards').innerHTML=cardsHtml;
+  {const vals=[...document.querySelectorAll('#cards .val')];const mx=Math.min(11,Math.max(0,...vals.map(v=>v.textContent.length)));vals.forEach(v=>{v.dataset.len=mx;});}
 
   const pct=state.goalMin?Math.min(100,Math.round(ing/state.goalMin*100)):0;
   $('#goalBar').style.width=pct+'%';
@@ -5584,9 +6130,9 @@ function render(){
         else if(m.d===0){cls='r';txt='Vence HOY';}
         else if(m.d<=3){cls='o';txt='Vence en '+m.d+(m.d!==1?' días':' día');}
         else{cls='y';txt='Vence en '+m.d+' días';}
-        return '<div class="al '+cls+'" role="button" tabindex="0" onclick="focusMovement(\''+m.id+'\')" onkeydown="if(event.key===\'Enter\'){focusMovement(\''+m.id+'\')}"><div><div class="desc">'+esc(m.desc)+'<span class="due-badge" style="margin-left:6px">'+fmtDM(m.venc)+'</span></div><div class="when">'+txt+'</div></div><div class="amt">'+money(m.monto)+'</div><button onclick="event.stopPropagation();togglePago(\''+m.id+'\')">'+IC.check+'Pagué</button></div>';
+        return '<div class="al '+cls+'" role="button" tabindex="0" onclick="focusMovement(\''+m.id+'\')" onkeydown="if(event.key===\'Enter\'){focusMovement(\''+m.id+'\')}"><div><div class="desc">'+esc(m.desc)+'<span class="due-badge" style="margin-left:6px">'+fmtDM(m.venc)+'</span></div><div class="when">'+txt+'</div></div><div class="amt">'+money(m.monto)+'</div><button title="Pagué" aria-label="Pagué" onclick="event.stopPropagation();togglePago(\''+m.id+'\')">'+IC.check+'Pagué</button></div>';
       }).join('');
-    alHtml+='<section class="alert-section"><div class="alert-head combined">'+IC.bell+' A pagar <span class="badge">'+pend.length+'</span></div>'+body+'</section>';
+    alHtml+='<section class="alert-section"><div class="alert-head combined">'+IC.bell+' Deuda <span class="badge">'+pend.length+'</span></div>'+body+'</section>';
   }
   if(cobrar.length){
     const body=cobrar.map(m=>{
@@ -5594,7 +6140,7 @@ function render(){
         if(m.d<0)txt='A acreditar hace '+Math.abs(m.d)+(Math.abs(m.d)!==1?' días':' día');
         else if(m.d===0)txt='Se acredita HOY';
         else txt='Cobro en '+m.d+(m.d!==1?' días':' día');
-        return '<div class="al g" role="button" tabindex="0" onclick="focusMovement(\''+m.id+'\')" onkeydown="if(event.key===\'Enter\'){focusMovement(\''+m.id+'\')}"><div><div class="desc">'+esc(m.desc)+'<span class="due-badge" style="margin-left:6px">'+fmtDM(m.venc)+'</span></div><div class="when">'+txt+'</div></div><div class="amt">'+money(m.monto)+'</div><button onclick="event.stopPropagation();togglePago(\''+m.id+'\')">'+IC.check+'Cobré</button></div>';
+        return '<div class="al g" role="button" tabindex="0" onclick="focusMovement(\''+m.id+'\')" onkeydown="if(event.key===\'Enter\'){focusMovement(\''+m.id+'\')}"><div><div class="desc">'+esc(m.desc)+'<span class="due-badge" style="margin-left:6px">'+fmtDM(m.venc)+'</span></div><div class="when">'+txt+'</div></div><div class="amt">'+money(m.monto)+'</div><button title="Cobré" aria-label="Cobré" onclick="event.stopPropagation();togglePago(\''+m.id+'\')">'+IC.check+'Cobré</button></div>';
       }).join('');
     alHtml+='<section class="alert-section"><div class="alert-head combined">'+IC.bell+' A cobrar <span class="badge" style="background:var(--ok)">'+cobrar.length+'</span></div>'+body+'</section>';
   }
@@ -5608,7 +6154,8 @@ function render(){
 
   updateSearchBar();
   const displayMovs=filterBySearch(movs);
-  $('#listCount').textContent=labelMonth(ym)+' · '+(searchQuery?displayMovs.length+' de '+movs.length:movs.length)+' registros';
+  $('#listCount').textContent=view==='list'?(searchQuery?displayMovs.length+' de '+movs.length:movs.length):'';
+  {const lc=$('#listCount');lc.classList.toggle('wide',lc.textContent.length>2);}
 
   if(view==='cal'){renderCalendar(ym);return;}
   if(view==='met'){renderMetrics(ym);return;}
@@ -5620,8 +6167,9 @@ function render(){
     const loadedTime=timeOnly(m.fecha);
     const metaTxt=loadedTime?IC.clock+loadedTime:'';
     let dueMeta='';
-    if(m.tipo==='deuda'&&m.venc)dueMeta='<span class="movement-due" title="Vence '+fmtDM(m.venc)+'">'+fmtDMCompact(m.venc)+'</span>';
-    else if(m.tipo==='medeben'&&m.venc)dueMeta='<span class="movement-due receivable" title="'+(m.estado==='pago'?'Acreditado ':'Cobro ')+fmtDM(m.venc)+'">'+fmtDMCompact(m.venc)+'</span>';
+    const repIcon=m.fijo?IC.repeat:'';
+    if(m.tipo==='deuda'&&m.venc)dueMeta='<span class="movement-due" title="Vence '+fmtDM(m.venc)+(m.fijo?' (se repite todos los meses)':'')+'">'+repIcon+fmtDMCompact(m.venc)+'</span>';
+    else if(m.tipo==='medeben'&&m.venc)dueMeta='<span class="movement-due receivable" title="'+(m.estado==='pago'?'Acreditado ':'Cobro ')+fmtDM(m.venc)+(m.fijo?' (se repite todos los meses)':'')+'">'+repIcon+fmtDMCompact(m.venc)+'</span>';
     const manualTag=isManualExcedente(m)?' <span class="cat-tag">Manual</span>':'';
     let badge='';
     if(m.tipo==='deuda'){
@@ -5636,16 +6184,16 @@ function render(){
     const serviceLink=movementServiceLink(m);
     const linkButton=serviceLink?'<button class="ico service-link" type="button" title="Abrir enlace del servicio" aria-label="Abrir enlace del servicio" onclick="openServiceLink(\''+m.id+'\')">'+SERVICE_LINK_ICON+'</button>':'';
     const catMeta=catMetaOf(m.cat);
-    const timeMeta=metaTxt?'<div class="item-avatar-meta"><span class="time">'+metaTxt+'</span></div>':'';
+    const repeatMeta=(m.fijo&&!dueMeta)?'<span class="movement-due repeat-only" title="Recurrente (se repite todos los meses)">'+IC.repeat+'</span>':'';
+    const timeMeta=(metaTxt||repeatMeta||dueMeta)?'<div class="item-avatar-meta">'+(metaTxt?'<span class="time">'+metaTxt+'</span>':'')+((repeatMeta||dueMeta)?'<span class="meta-row">'+repeatMeta+dueMeta+'</span>':'')+'</div>':'';
+    const titleMeta='';
     const avatarCol='<div class="item-avatar-col"><div class="item-avatar" style="background:'+catMeta.color+'">'+catIconSvg(catMeta.icon,20)+badge+'</div>'+timeMeta+'</div>';
-    const repeatMeta=m.fijo?'<span class="movement-repeat" title="Recurrente">'+IC.repeat+'</span>':'';
-    const titleMeta=(repeatMeta||dueMeta)?'<span class="movement-title-meta">'+repeatMeta+dueMeta+'</span>':'';
     const tagsLine=fiscalTagHtml(m)+manualTag;
     const dISO=dateOnly(m.fecha);
     let sep='';
-    if(dISO!==lastItemSep){sep='<div class="date-sep">'+esc(dateSepLabel(dISO))+'</div>';lastItemSep=dISO;}
-    return sep+'<div class="item" data-movement-id="'+esc(m.id)+'">'+avatarCol+'<div class="item-body"><div class="item-top"><div class="d1"><span class="movement-desc">'+esc(m.desc)+'</span></div>'+titleMeta+'</div><div class="d2">'+(tagsLine?'<div>'+tagsLine+'</div>':'')+'</div><div class="item-foot"><div class="acts"><button class="ico" onclick="openEdit(\''+m.id+'\')">'+IC.pencil+'</button>'+linkButton+'<button class="ico" onclick="delMov(\''+m.id+'\')">'+IC.trash+'</button></div></div></div><div class="item-amt-col"><span class="amt '+(inSide?'in':'out')+'">'+sign+money(m.monto)+'</span></div></div>';
-  }).join(''):'<div style="padding:30px;text-align:center;color:var(--muted);font-weight:700">'+(searchQuery?'Sin resultados para "'+esc(searchQuery)+'"':'Sin movimientos este mes. Cargá uno arriba')+'</div>';
+    if(dISO!==lastItemSep){sep=(lastItemSep!==''?'</div>':'')+'<div class="day-group"><div class="date-sep">'+esc(dateSepLabel(dISO))+'</div>';lastItemSep=dISO;}
+    return sep+'<div class="item" data-movement-id="'+esc(m.id)+'">'+avatarCol+'<div class="item-body"><div class="item-top"><div class="d1"><span class="movement-desc">'+esc(m.desc)+'</span></div>'+titleMeta+'</div><div class="d2">'+(tagsLine?'<div>'+tagsLine+'</div>':'')+'</div></div><div class="item-amt-col"><span class="amt '+(inSide?'in':'out')+'">'+sign+money(m.monto)+'</span><div class="item-foot"><div class="acts"><button class="ico" onclick="openEdit(\''+m.id+'\')">'+IC.pencil+'</button>'+linkButton+'<button class="ico" onclick="delMov(\''+m.id+'\')">'+IC.trash+'</button></div></div></div></div>';
+  }).join('')+'</div>':'<div class="empty-card" style="padding:30px;text-align:center;color:var(--muted);font-weight:700">'+(searchQuery?'Sin resultados para "'+esc(searchQuery)+'"':'Sin movimientos este mes. Cargá uno arriba')+'</div>';
 }
 
 function renderCalendar(ym){
@@ -5660,18 +6208,27 @@ function renderCalendar(ym){
   });
   const WD=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
   let html='<div class="calgrid">'+WD.map(d=>'<div class="cw">'+d+'</div>').join('');
-  for(let i=0;i<startDow;i++)html+='<div class="cc empty"></div>';
+  const prevDays=new Date(Y,M-1,0).getDate();
+  for(let i=startDow-1;i>=0;i--)html+='<div class="cc out" aria-hidden="true"><span class="cnum">'+(prevDays-i)+'</span></div>';
   const tIso=todayISO();
   for(let d=1;d<=days;d++){
     const isoD=ym+'-'+String(d).padStart(2,'0');
     const items=byDay[d]||[];
-    const dots=items.slice(0,5).map(m=>{
+    const groups={};
+    items.forEach(m=>{
       const overdue=isPendingOutflow(m)&&daysUntil(m.venc||m.fecha)<0;
-      return '<span class="cdot '+m.tipo+(overdue?' od':'')+'"></span>';
+      const k=m.tipo+(overdue?' od':'');
+      groups[k]=(groups[k]||0)+1;
+    });
+    const dots=Object.keys(groups).map(k=>{
+      const n=groups[k];
+      return '<span class="cdot '+k+(n>1?' multi':'')+'">'+(n>1?n:'')+'</span>';
     }).join('');
     const due=items.filter(isPendingOutflow).reduce((s,m)=>s+m.monto,0);
-    html+='<div class="cc '+(items.length?'has':'')+' '+(isoD===tIso?'today':'')+'" onclick="dayDetail(\''+isoD+'\')"><span class="cnum">'+d+'</span><span class="cdots">'+dots+'</span>'+(due?'<span class="cdue">'+money(due)+'</span>':'')+'</div>';
+    html+='<div class="cc '+(items.length?'has':'')+' '+(isoD===tIso?'today':'')+'" onclick="dayDetail(\''+isoD+'\')"><span class="cnum">'+d+'</span><span class="cdots">'+dots+'</span>'+(due?'<span class="cdue" title="'+money(due)+'">'+moneyShort(due)+'</span>':'')+'</div>';
   }
+  const trailing=(7-((startDow+days)%7))%7;
+  for(let i=1;i<=trailing;i++)html+='<div class="cc out" aria-hidden="true"><span class="cnum">'+i+'</span></div>';
   html+='</div>';
   $('#calendar').innerHTML=html;
 }
@@ -5759,7 +6316,7 @@ function renderMetrics(ym){
       const x=x0+j*(bw+gap);
       bars+='<rect x="'+x.toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" style="fill:'+c.color+'"/>';
     });
-    bars+='<text x="'+cx.toFixed(1)+'" y="'+(base+16).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="800" style="fill:var(--muted)">'+esc(labelMonth(d.k))+'</text>';
+    bars+='<text x="'+cx.toFixed(1)+'" y="'+(base+16).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="800" style="fill:var(--muted)">'+esc(MESES[+d.k.slice(5,7)-1].slice(0,3))+'</text>';
   });
   const axis=''+
     '<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+base+'" style="stroke:var(--line)" stroke-width="1"/>'+
@@ -5819,16 +6376,14 @@ function renderMetrics(ym){
     const pctIng=d.ing>0?Math.max(4,Math.round(d.ing/yearMax*100)):0;
     const monthName=MESES[Number(d.k.slice(5,7))-1];
     return '<button type="button" class="year-month '+(d.k===selectedYm?'selected ':'')+(d.gas===0&&d.ing===0?'empty':'')+'" data-ym="'+d.k+'">'+
-      '<span class="year-month-name">'+esc(monthName)+'</span>'+
+      '<span class="year-month-name">'+esc(monthName.slice(0,3))+'</span>'+
       '<span class="year-month-value">'+(d.gas>0?'-'+money(d.gas):money(d.gas))+'</span>'+
       '<span class="year-month-ing'+(d.ing===0?' empty':'')+'">+'+(d.ing>0?money(d.ing):'–')+'</span>'+
-      '<span class="year-month-bar"><i style="width:'+pct+'%"></i></span>'+
-      '<span class="year-month-bar-ing"><i style="width:'+pctIng+'%"></i></span>'+
     '</button>';
   }).join('');
   const annualHtml='<div class="year-summary">'+
     '<div class="year-summary-head">'+
-      '<div><div class="mh" style="margin:0">Resumen anual de gastos · '+selectedYear+'</div><div class="sub" style="margin-top:4px">Cada mes muestra cuánto se gastó durante el año seleccionado.</div></div>'+
+      '<div class="mh" style="margin:0">Año '+selectedYear+'</div>'+
       '<div style="display:flex;gap:16px;align-items:flex-end">'+
         '<div class="year-summary-total"><div class="l">Total gastos</div><div class="v">'+money(yearTotal)+'</div></div>'+
         '<div class="year-summary-total"><div class="l">Total ingresos</div><div class="v" style="color:var(--c-ing)">'+money(yearIngTotal)+'</div></div>'+
@@ -5836,20 +6391,19 @@ function renderMetrics(ym){
     '</div>'+
     '<div class="year-grid">'+yearMonthsHtml+'</div>'+
     '<div class="year-summary-stats">'+
-      '<div class="year-summary-stat"><div class="l">Promedio por mes con gastos</div><div class="v">'+money(yearAvg)+'</div></div>'+
-      '<div class="year-summary-stat"><div class="l">Mes con más gasto</div><div class="v">'+(yearTop&&yearTop.gas>0?labelMonth(yearTop.k):'-')+'</div></div>'+
-      '<div class="year-summary-stat"><div class="l">Meses con movimientos</div><div class="v">'+activeMonths.length+' de 12</div></div>'+
+      '<div class="year-summary-stat"><div class="l">Promedio mensual</div><div class="v">'+money(yearAvg)+'</div></div>'+
+      '<div class="year-summary-stat"><div class="l">Mes más caro</div><div class="v">'+(yearTop&&yearTop.gas>0?shortMonth(yearTop.k):'-')+'</div></div>'+
+      '<div class="year-summary-stat"><div class="l">Meses activos</div><div class="v">'+activeMonths.length+' de 12</div></div>'+
     '</div>'+
   '</div>';
 
   $('#metrics').innerHTML=
     '<div class="mstats">'+
-      '<div class="mstat"><div class="l">Balance promedio · últimos 3 meses</div><div class="v" style="color:'+(balProm>=0?'var(--azul)':'var(--rojo)')+'">'+money(balProm)+'</div></div>'+
-      '<div class="mstat"><div class="l">Mes con más gasto</div><div class="v">'+(topGasMes?labelMonth(topGasMes.k):'-')+'</div></div>'+
-      '<div class="mstat"><div class="l">Categoría más usada · '+labelMonth(selectedYm)+'</div><div class="v">'+(topCat?esc(topCat.cat):'-')+'</div></div>'+
+      '<div class="mstat"><div class="l">Balance promedio</div><div class="v" style="color:'+(balProm>=0?'var(--azul)':'var(--rojo)')+'">'+money(balProm)+'</div></div>'+
+      '<div class="mstat"><div class="l">Mes de mayor gasto</div><div class="v">'+(topGasMes?shortMonth(topGasMes.k):'-')+'</div></div>'+
+      '<div class="mstat"><div class="l">Categoría más usada</div>'+(topCat?(()=>{const cm=catMetaOf(topCat.cat);return '<div class="mstat-cat"><span class="mstat-cat-ico" style="background:'+cm.color+'">'+catIconSvg(cm.icon,20)+'</span><span class="mstat-cat-name">'+esc(topCat.cat)+'</span></div>';})():'<div class="v">-</div>')+'</div>'+
     '</div>'+
-    '<div class="mh">Ingresos, salidas y gastos fijos · últimos 3 meses</div>'+
-    '<div class="sub" style="margin-bottom:10px">Ventana mostrada: '+months.map(labelMonth).join(' · ')+'</div>'+
+    '<div class="mh">Últimos '+months.length+' meses</div>'+
     '<div class="mlegend"><span><i style="background:var(--chart-ing)"></i>Ingresos</span><span><i style="background:var(--chart-gas)"></i>Salidas</span><span><i style="background:var(--chart-fixed)"></i>Gastos fijos</span></div>'+
     svg+
     pieHtml+
@@ -5965,11 +6519,20 @@ function updateFeaturesUI(){
   if(pdfBtn)pdfBtn.style.display=(f.pdf!==false)?'':'none';
   updateSearchBar();
 }
+let searchOpen=false;
 function updateSearchBar(){
   const sb=$('#searchBar');
   if(!sb)return;
-  const on=(state.features&&state.features.busqueda)!==false&&view==='list';
-  sb.classList.toggle('active',!!on);
+  const enabled=(state.features&&state.features.busqueda)!==false&&view==='list';
+  sb.classList.toggle('active',!!(enabled&&(searchOpen||searchQuery)));
+  const tg=$('#searchToggle');if(tg){tg.style.display=enabled?'':'none';tg.classList.toggle('on',!!(enabled&&(searchOpen||searchQuery)));}
+  const add=$('#lhAdd');if(add)add.style.display=view==='list'?'':'none';
+}
+function toggleSearch(){
+  searchOpen=!searchOpen;
+  if(!searchOpen)clearSearch();
+  updateSearchBar();
+  if(searchOpen){const i=$('#searchInput');if(i)i.focus();}
 }
 
 /* ============ SEARCH ============ */
@@ -6115,7 +6678,7 @@ function buildMonthlyPdf(ym){
     pdfText(ops,box[1],box[0]+14,boxY+34,8,true,[.35,.39,.48]);
     pdfText(ops,box[2],box[0]+14,boxY+14,14,true,box[3]);
   });
-  pdfText(ops,'Pendiente de pago: '+money(pendiente)+'    Movimientos: '+movs.length,42,653,9,true,[.24,.28,.36]);
+  pdfText(ops,'Deuda: '+money(pendiente)+'    Movimientos: '+movs.length,42,653,9,true,[.24,.28,.36]);
   y=622;
   pdfText(ops,'GASTOS POR CATEGORÍA',42,y,11,true,[.06,.09,.16]);y-=21;
   if(!categoryRows.length){pdfText(ops,'Sin salidas registradas en este mes.',42,y,9,false,[.4,.43,.5]);y-=22;}
@@ -6315,9 +6878,35 @@ function onbCatAdd(){
 }
 
 /* ============ RECORDATORIOS INTELIGENTES ============ */
+const INACTIVITY_IDS=Array.from({length:12},(_,i)=>9100+i);
 async function cancelSmartNotifications(){
   const LN=localNotificationsPlugin();if(!LN)return;
-  try{await LN.cancel({notifications:[9001,9002,9003,9004,9005,9006,9007,9008,9009].map(id=>({id}))});}catch(e){}
+  try{await LN.cancel({notifications:[9001,9002,9003,9004,9005,9006,9007,9008,9009,...INACTIVITY_IDS].map(id=>({id}))});}catch(e){}
+}
+/* Avisos insistentes por falta de movimientos: si hoy no cargaste nada, 12:00, 18:00 y 21:00;
+   y lo mismo los 3 días siguientes por si no abrís la app. Al guardar un movimiento se reprograma todo. */
+async function scheduleInactivityNags(LN,movs){
+  try{await LN.cancel({notifications:INACTIVITY_IDS.map(id=>({id}))});}catch(e){}
+  if(!movs.length)return;
+  const today=todayISO();
+  const lastDay=movs.map(m=>dateOnly(m.fecha)).filter(Boolean).sort().pop()||'';
+  const loadedToday=lastDay>=today;
+  const slots=[
+    {h:12,t:'¿Ya cargaste tus movimientos?',b:'Todavía no registraste nada hoy.'},
+    {h:18,t:'Seguís sin movimientos',b:'Pasó el día y no cargaste ningún gasto ni ingreso. Tocá y anotalo.'},
+    {h:21,t:'Último aviso del día',b:'No te vayas a dormir sin anotar lo que gastaste hoy.'}
+  ];
+  const list=[];
+  const now=Date.now();
+  for(let day=0;day<4;day++){
+    if(day===0&&loadedToday)continue;
+    slots.forEach((sl,i)=>{
+      const at=new Date();at.setDate(at.getDate()+day);at.setHours(sl.h,0,0,0);
+      if(at.getTime()<=now+60000)return;
+      list.push({id:9100+day*3+i,title:sl.t,body:sl.b,schedule:{at},extra:{kind:'inactivity'},smallIcon:'ic_notification'});
+    });
+  }
+  if(list.length){try{await LN.schedule({notifications:list});}catch(e){}}
 }
 async function scheduleSmartNotifications(){
   const LN=localNotificationsPlugin();
@@ -6330,20 +6919,7 @@ async function scheduleSmartNotifications(){
   }catch(e){return;}
   const movs=state.movs||[];
   if(!movs.length)return;
-  const lastDate=movs.map(m=>new Date(m.fecha)).sort((a,b)=>b-a)[0];
-  const diffDays=Math.floor((Date.now()-lastDate.getTime())/86400000);
-  if(diffDays>=3){
-    try{
-      await LN.cancel({notifications:[{id:9001}]});
-      await LN.schedule({notifications:[{
-        id:9001,
-        title:'Sin movimientos registrados',
-        body:'Llevás '+diffDays+' días sin registrar movimientos.',
-        schedule:{at:new Date(Date.now()+3600000)},
-        smallIcon:'ic_notification'
-      }]});
-    }catch(e){}
-  }
+  await scheduleInactivityNags(LN,movs);
   const now=new Date();
   const daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate();
   if(daysLeft<=4){

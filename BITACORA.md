@@ -3,6 +3,19 @@
 Registro cronológico de cambios, del más nuevo al más viejo. Reconstruida a partir del historial de git y del `CLAUDE.md`.
 Cada entrada nueva debe llevar fecha y hora (ej: `2026-11-26 15:30`).
 
+## Noviembre 2026
+
+- `2026-11-27 22:30` **Kyro Neo, tema principal.** Neo se rehizo con el branding de Kyro Neo (KyroNeoBoard, KyroZineGenerator, Kyro Reloj): colchoneta de corte verde con cuadrícula, tarjetas crema sin bordes y con sombra dura de tinta, botones y campos en píldora, Archivo y Bowlby One SC (fuentes locales en `www/assets/fonts/archivo/`), paleta verde `#2b6b58`, rojo `#d9381a`, amarillo `#ffe14d`/`#ffd400`, azul `#3d7be0`, papel `#e2d9c3`/`#efe8d8`. Pasa a llamarse "Kyro Neo", es el primero del menú y el tema por defecto en instalaciones nuevas.
+- `2026-11-27 22:30` Lista de movimientos: cada día es su propia tarjeta con cabecera de papel (la colchoneta se ve entre días); monto con editar/borrar/link debajo; hora y fecha de vencimiento en píldoras gemelas (el ícono de repetir va dentro de la píldora de la fecha); gastos en rojo e ingresos en verde; círculos de ícono con sombra; insignia de pago verde con tilde blanco.
+- `2026-11-27 22:30` Pantalla principal: los 4 bloques (Ingresos, Salidas, Balance, **Deuda**) en una fila, Objetivo de ingresos con puntito en la barra y botón de lápiz, Presupuesto diario con barra y puntito, separaciones de 18 px. Calendario, Métricas, Configuración y el panel de Deuda solo muestran lo que corresponde: sin bloques, objetivo ni avisos fuera de Lista. Al cambiar de pestaña vuelve al tope.
+- `2026-11-27 22:30` "Falta pagar", "A pagar" y "Pendiente de pago" pasan a llamarse **Deuda** en toda la app. Los negativos se escriben `-$1.234`.
+- `2026-11-27 22:30` Calendario: días de la semana en píldoras, mosaicos más altos, días sin movimientos en gris, días del mes anterior y siguiente en gris claro, un círculo por tipo con el número adentro cuando hay varios, monto de deuda abreviado (`$120k`).
+- `2026-11-27 22:30` Métricas: tres datos en fila, "Categoría más usada" con el ícono y el nombre sin cortar palabras, resumen anual con 12 mosaicos cuadrados y meses abreviados.
+- `2026-11-27 22:30` Modales: cabecera de papel con título y X, etiquetas sin mayúsculas, signo `$` a la izquierda de todos los montos, selects con flecha propia, Editar movimiento con fecha y hora editables y fila de botones (guardar, cancelar y "repetir" con switch). Repetir también es botón en Cargar movimiento.
+- `2026-11-27 22:30` Sonidos: pagar o cobrar suena como cargar un movimiento; abrir la campanita suena como abrir; borrar suena `assets/sounds/delete.wav` (nuevo, sintetizado).
+- `2026-11-27 22:30` Notificaciones: si hoy no cargaste ningún movimiento llegan avisos a las 12:00, 18:00 y 21:00 (y lo mismo los 3 días siguientes; se reprograman al guardar un movimiento). Tocar un aviso de deuda abre la lista y señala la deuda con tres pulsaciones amarillas; tocar el de inactividad abre Cargar movimiento.
+- `2026-11-27 22:30` Pendiente: `.github/workflows/build-apk.yml` (llave de firma fija) exige el secreto `ANDROID_KEYSTORE_BASE64`, que todavía no existe en el repositorio; por eso ese cambio no se subió.
+
 ## Octubre 2026
 
 - `2026-10-22 16:35` Panel de alertas con campanita, títulos de movimientos y resplandor suave al enfocar.
@@ -51,4 +64,4 @@ Cada entrada nueva debe llevar fecha y hora (ej: `2026-11-26 15:30`).
 
 ## Pendiente / sin commitear
 
-- `.github/workflows/build-apk.yml` tiene 11 líneas modificadas sin commitear (al 2026-11-26).
+- `.github/workflows/build-apk.yml` tiene cambios sin subir (llave de firma fija); falta crear el secreto `ANDROID_KEYSTORE_BASE64` en GitHub (al 2026-11-27).
