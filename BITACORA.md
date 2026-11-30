@@ -78,3 +78,11 @@ Cada entrada nueva debe llevar fecha y hora (ej: `2026-11-26 15:30`).
 ## Pendiente / sin commitear
 
 - `.github/workflows/build-apk.yml` tiene cambios sin subir (llave de firma fija); falta crear el secreto `ANDROID_KEYSTORE_BASE64` en GitHub (al 2026-11-27).
+
+## 2026-11-30 12:00
+- Primera pantalla del tutorial: "Abrir carpeta de copias" o "Empezar de cero" (siempre se muestra, ya no depende de listar archivos).
+- Nuevo metodo nativo `pickBackupFile` (DownloadsPlugin): abre el selector de Android ya parado en Documentos/MiContabilidad; al elegir el archivo se restaura directo (`restoreFromText`).
+
+## 2026-11-30 12:30
+- Llave de firma fija: keystore guardado como secreto `ANDROID_KEYSTORE_BASE64`; el workflow lo instala como debug.keystore. Copia local en `~/.android/flyfinanzas-debug.keystore` (guardarla, no subirla al repo). Desde esta APK las actualizaciones se instalan encima sin desinstalar.
+- Repintado forzado (`forceRepaint`) al volver a la app, tras el tutorial y al abrir: evita zonas en blanco del WebView.

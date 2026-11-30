@@ -221,6 +221,41 @@ public class DownloadsPlugin extends Plugin {
         }
     }
 
+    /* Abre el selector de archivos ya posicionado en la carpeta de copias y devuelve el texto del archivo elegido */
+    @PluginMethod
+    public void pickBackupFile(PluginCall call) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        try {
+            intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents/MiContabilidad"));
+        } catch (Exception ignored) { }
+        startActivityForResult(call, intent, "pickBackupFileResult");
+    }
+
+    @ActivityCallback
+    private void pickBackupFileResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
+            call.reject("No elegiste ninguna copia.");
+            return;
+        }
+        Uri uri = result.getData().getData();
+        try (java.io.InputStream in = getContext().getContentResolver().openInputStream(uri);
+             java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream()) {
+            if (in == null) throw new IllegalStateException("No se pudo abrir la copia.");
+            byte[] chunk = new byte[8192];
+            int n;
+            while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+            JSObject out = new JSObject();
+            out.put("data", new String(buf.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
+            call.resolve(out);
+        } catch (Exception error) {
+            call.reject("No pude leer esa copia.", error);
+        }
+    }
+
     @PluginMethod
     public void openBackupFolder(PluginCall call) {
         try {

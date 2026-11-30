@@ -2568,8 +2568,8 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
     <div id="onbBackup" class="onb-slide">
       <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
       <div class="onb-title">Copias de seguridad</div>
-      <div class="onb-body">Encontré una carpeta con copias guardadas. ¿Querés abrirla y elegir una para restaurar?</div>
-      <div class="onb-perms"><button class="save" type="button" onclick="onbOpenBackups()">Abrir carpeta de copias</button></div>
+      <div class="onb-body">¿Querés abrir la carpeta de copias de seguridad para restaurar tus datos, o empezar de cero?</div>
+      <div class="onb-perms"><button class="save" type="button" onclick="onbOpenBackups()">Abrir carpeta de copias</button><button class="save" type="button" style="background:var(--glass2);color:var(--txt)" onclick="nextOnboarding()">Empezar de cero</button></div>
     </div>
     <div id="onb1" class="onb-slide">
       <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/><path d="M14 15h4"/></svg></div>
@@ -6984,9 +6984,26 @@ async function restoreBackupFile(i){
     alert('Copia restaurada.');
   }catch(e){alert('No pude leer esa copia.');}
 }
+async function restoreFromText(txt){
+  const imported=JSON.parse(txt);
+  if(!imported||typeof imported!=='object'||!Array.isArray(imported.movs))throw new Error('Formato inválido');
+  state=mergeImportedCategories(imported);
+  ensureCats();migrateServiceCategories();ensureDateTimes();if(zeroExcedentesThroughJune2026()){}
+  save();buildMonths();render();
+}
 async function openBackupFolderNative(){
   const dl=downloadsPlugin();
-  try{if(dl)await dl.openBackupFolder();}catch(e){alert('No pude abrir la carpeta. Está en Documentos > MiContabilidad.');}
+  if(!dl||!dl.pickBackupFile){$('#restoreFile').click();return false;}
+  try{
+    const r=await dl.pickBackupFile();
+    await restoreFromText(r.data);
+    const b=$('#ovBackups');if(b)b.classList.remove('show');
+    alert('Copia restaurada.');
+    return true;
+  }catch(e){
+    if(!/elegiste/i.test(String(e&&e.message||e)))alert('No pude leer esa copia.');
+    return false;
+  }
 }
 async function updateDriveFolderStatus(){
   const e=$('#driveFolderStatus'),dl=downloadsPlugin();
@@ -7072,7 +7089,7 @@ async function settingsTourGyroscope(){
 }
 let onbOrder=[],onbBackupFound=false;
 function showOnboarding(){
-  onbOrder=['onb0'].concat(onbBackupFound?['onbBackup']:[],['onb1','onb2','onb3','onb4']);
+  onbOrder=['onbBackup','onb0'].concat(['onb1','onb2','onb3','onb4']);
   onbSlide=0;
   updateOnbSlide();
   $('#ovOnboarding').classList.add('show');
@@ -7099,8 +7116,11 @@ async function onbPermGyro(){
   if(!isShakeEnabled())await toggleShakeFeature();
   setOnbPermStatus(isShakeEnabled()?'Giroscopio activado.':'No se pudo activar en este dispositivo.');
 }
-function onbOpenBackups(){openBackupList();}
+async function onbOpenBackups(){
+  if(await openBackupFolderNative()){onbSlide=Math.min(onbSlide+1,onbOrder.length-1);updateOnbSlide();}
+}
 function closeOnboarding(){
+  setTimeout(function(){if(window.forceRepaint)forceRepaint();},80);
   localStorage.setItem(ONB_KEY,'1');
   localStorage.setItem(SETTINGS_ONB_KEY,'1');
   const ov=$('#ovOnboarding');
@@ -7385,7 +7405,18 @@ scheduleSmartNotifications();
   let sx=0,sy=0,ok=false,drag=false,t0=0,dxNow=0,els=[];
   const setX=(x,anim)=>els.forEach(el=>{el.style.transition=anim?'transform .2s ease, opacity .2s ease':'none';el.style.transform=x?'translateX('+x+'px)':'';el.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/(window.innerWidth*1.1))):'';});
   const clear=()=>{els.forEach(el=>{el.style.transition='';el.style.transform='';el.style.opacity='';});els=[];};
+  /* repintado forzado: el WebView de Android a veces deja zonas sin pintar tras permisos, selector de archivos o al volver a la app */
+  window.forceRepaint=function(){
+    if(els.length)clear();
+    const b=document.body;b.style.display='none';void b.offsetHeight;b.style.display='';
+    window.dispatchEvent(new Event('resize'));
+  };
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){forceRepaint();setTimeout(forceRepaint,300);}});
+  window.addEventListener('focus',function(){setTimeout(forceRepaint,150);});
+  window.addEventListener('pageshow',function(){setTimeout(forceRepaint,150);});
+  [600,1800,4000].forEach(function(ms){setTimeout(forceRepaint,ms);});
   document.addEventListener('touchstart',function(e){
+    if(!drag&&els.length)clear();
     const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();drag=false;dxNow=0;
     ok=e.touches.length===1&&!e.target.closest('.ov.show,.modal,.kmenu,input,select,textarea,.cal-scroll,[data-noswipe]');
     if(ok){let n=e.target;while(n&&n!==document.body){if(n.scrollWidth>n.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(n).overflowX)){ok=false;break}n=n.parentElement}}

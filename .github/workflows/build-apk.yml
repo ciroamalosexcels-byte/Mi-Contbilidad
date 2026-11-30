@@ -113,6 +113,13 @@ jobs:
           mkdir -p android/app/src/main/res/drawable
           convert www/assets/ic_notification.png -fuzz 5% -transparent white -fill white -opaque black android/app/src/main/res/drawable/ic_notification.png
 
+      - name: Usar la llave de firma fija
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > ~/.android/debug.keystore; else echo "Sin llave fija, se usa una temporal"; fi
+
       - name: Compilar APK
         run: |
           cd android
