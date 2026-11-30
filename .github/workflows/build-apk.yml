@@ -84,13 +84,7 @@ jobs:
             cp native/widget/bg_widget_tile_$t.xml android/app/src/main/res/drawable/bg_widget_tile_$t.xml
           done
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          grep -q "SummaryWidgetProvider" $MANIFEST || sed -i 's|</application>|    <receiver android:name=".SummaryWidgetProvider" android:exported="false">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/summary_widget_info"/>
-        </receiver>
-    </application>|' $MANIFEST
+          grep -q "SummaryWidgetProvider" $MANIFEST || sed -i 's|</application>|    <receiver android:name=".SummaryWidgetProvider" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/summary_widget_info"/>\n        </receiver>\n    </application>|' $MANIFEST
 
       - name: Instalar ImageMagick
         run: |
