@@ -88,6 +88,12 @@ App de finanzas personales de Ciro. PWA + APK Android con Capacitor.
 - En Funciones extras y Métricas mensuales no usar texto completamente en mayúsculas; mantener tipografía compacta y márgenes laterales cómodos en mobile
 - Sin emojis en ninguna parte del código ni la UI — usar SVGs o texto plano
 
+## Copias y Drive
+- Drive: `DownloadsPlugin` (`pickBackupFolder`, `saveToBackupFolder`, `getBackupFolder`) guarda `Mi Contabilidad/backup.json` en la carpeta elegida; Apps Script queda como método avanzado
+- Copias locales en `Documentos/MiContabilidad`; `openBackupList()` las lista y restaura
+- Onboarding único (`ovOnboarding`): permisos, copias (si existen), tutorial, categorías
+- Al pagar (`togglePago`) `fecha` pasa a la fecha de pago y se guarda `fechaOrig`
+
 ## Bitácora
 - Historial completo de cambios en `BITACORA.md`. Agregar ahí cada cambio nuevo con fecha y hora.
 

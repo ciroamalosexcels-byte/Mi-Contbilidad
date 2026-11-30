@@ -2199,6 +2199,63 @@ body.neo .goal{margin-bottom:18px!important}
 @keyframes brandPulse{0%,100%{background-color:transparent;box-shadow:inset 0 0 0 0 #16130f}50%{background-color:#ffe14d;box-shadow:inset 0 0 0 3px #16130f}}
 body.neo .item.movement-focus{animation:brandPulse 1.15s ease-in-out 3}
 body.neo .item.movement-focus::before{display:none!important}
+/* barra inferior baja, sin linea gruesa, se oculta al bajar y reaparece al subir */
+body.neo{--bottom-nav-h:52px}
+body.neo .app-bottom-nav{height:calc(52px + env(safe-area-inset-bottom))!important;padding-top:4px!important;padding-bottom:calc(4px + env(safe-area-inset-bottom))!important;box-shadow:none!important;transition:transform .25s ease!important}
+body.neo .app-nav-item{height:44px!important;min-height:44px!important;padding:0!important}
+body.neo .app-nav-item .ic{width:26px!important;height:26px!important}
+body.neo .app-bottom-nav.nav-hidden{transform:translateY(110%)!important}
+body.neo .fab-group{transition:bottom .25s ease!important}
+body.neo.nav-away .fab-group{bottom:calc(18px + env(safe-area-inset-bottom))!important}
+.onb-perms{display:flex;flex-direction:column;gap:8px;margin:10px 0}.onb-perms button{margin:0!important;width:100%}
+body{touch-action:pan-y}
+/* lista desplegable propia (reemplaza la de Android/Chrome) */
+.kmenu{position:fixed;z-index:300;background:#fffaf0;border-radius:18px;box-shadow:4px 4px 0 #16130f;padding:6px;overflow-y:auto;max-height:50vh;display:flex;flex-direction:column;gap:2px;-webkit-overflow-scrolling:touch}
+.kmenu button{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 16px;border-radius:999px;font:800 .95rem 'Archivo',sans-serif;color:#16130f;white-space:nowrap}
+.kmenu button:active,.kmenu button:hover{background:#efe8d8}
+.kmenu button.sel{background:#ffe14d}
+/* el encabezado se une a la primera tarjeta de la lista */
+body.neo .list.split>.lh{margin-bottom:0!important;border-radius:16px 16px 0 0!important;box-shadow:4px 4px 0 #16130f!important}
+body.neo .list.split #items>.day-group:first-child .date-sep{background:#efe8d8!important}
+body.neo .list.split #items>.day-group:first-child,body.neo .list.split #items>.empty-card:first-child{border-radius:0 0 16px 16px!important}
+/* metricas: tarjetas uniformes y barras horizontales legibles */
+body.neo .mstat{display:flex!important;flex-direction:column;align-items:center;min-height:132px}
+body.neo .mstat .mbody{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+body.neo .mstat .mbody .v{margin-top:0!important;font-size:1.05rem!important;line-height:1.1}
+body.neo .mstat .msub{font-size:.8rem;font-weight:800;color:#5f5849}
+body.neo .mstat-cat{margin-top:0!important}
+.mrows{display:flex;flex-direction:column;gap:14px;margin:6px 0 12px}
+.mrow{display:flex;gap:10px;align-items:center}
+.mrow .mm{flex:0 0 38px;font-weight:800;font-size:.95rem}
+.mbars{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mb{display:flex;align-items:center;gap:6px;height:16px}
+.mb i{display:block;height:100%;border-radius:999px;min-width:4px}
+.mb b{font-size:.78rem;font-weight:800;white-space:nowrap}
+body.neo .mb i{box-shadow:2px 2px 0 #16130f}
+/* categorias: colores de la marca sobre los botones redondos */
+body.neo .cat-avatar,body.neo .color-opt{background:var(--cc,#2b6b58)!important;color:#fffaf0!important;box-shadow:2px 2px 0 #16130f!important}
+body.neo .icon-opt.selected{background:var(--cc,#2b6b58)!important;color:#fffaf0!important}
+body.neo .color-opt.selected{box-shadow:0 0 0 3px #fffaf0,0 0 0 5px #16130f!important}
+/* bloques de metricas, como las tarjetas de dias */
+.mblock{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden;background:var(--glass)}
+.mblock-h{padding:12px 16px;font-weight:800;font-size:1.05rem;background:var(--glass2)}
+.mblock-b{padding:14px 16px}
+body.neo .list.split.met>.lh{margin-bottom:16px!important;border-radius:16px!important}
+body.neo .list.split.met #metrics{padding:0!important}
+body.neo .mblock{background:#fffaf0;border:0;border-radius:16px;box-shadow:4px 4px 0 #16130f}
+body.neo .mblock-h{background:#e2d9c3;min-height:46px;display:flex;align-items:center;padding:0 16px}
+body.neo .mblock-b .year-summary{padding:0!important;background:transparent!important;box-shadow:none!important}
+body.neo .mblock-b .mlegend{margin-top:0}
+.md-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.md-kpi{background:var(--glass2);border-radius:14px;padding:10px 12px}
+.md-kpi .l{font-size:.75rem;font-weight:800;opacity:.7}
+.md-kpi .v{font-size:1.05rem;font-weight:900;margin-top:2px}
+.md-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-weight:700}
+.md-line small{opacity:.6;font-weight:700}
+.md-h{margin:14px 0 6px;font-weight:800}
+/* item: bloque de icono mas a la izquierda; precio y botones abajo, a la altura de la hora */
+body.neo .item{padding-left:8px!important;padding-right:14px!important}
+body.neo .item-amt-col{align-self:stretch!important;justify-content:flex-end!important;margin-top:0!important}
 /* simetría: la colchoneta cubre todo y se centra; nada se desborda a los costados */
 html:has(body.neo){
   background-color:#2b6b58;
@@ -2368,7 +2425,7 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
       <div class="settings-card">
         <button class="settings-row" type="button" onclick="toggleThemeMenu(event)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg><span>Apariencia</span><span class="srow-val" id="themeStatusTxt">Claro</span><svg class="srow-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         <button class="settings-row" id="categorySettingsRow" type="button" onclick="openCatManager()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h9a2 2 0 0 1 2 2v.5l2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 8h7"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>Categorías</span><svg class="srow-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-        <div class="settings-inline" id="dailyBudgetSetting"><div class="settings-inline-head"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>Presupuesto diario</span></div><div class="settings-inline-fields"><input id="dailyBudgetInput" class="money-input" inputmode="numeric" placeholder="Sin límite" aria-label="Presupuesto diario"><button class="save" type="button" onclick="saveDailyBudget()">Guardar</button></div><div class="sub" id="dailyBudgetStatus" style="margin-top:6px"></div></div>
+        <div class="settings-inline" id="dailyBudgetSetting"><div class="settings-inline-head"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>Presupuesto diario</span></div><div class="settings-inline-fields"><input id="dailyBudgetInput" class="money-input" inputmode="numeric" placeholder="Sin límite" aria-label="Presupuesto diario"><button class="save" type="button" onclick="saveDailyBudget()">Guardar</button></div><div class="sub" id="dailyBudgetStatus" style="margin-top:6px"></div><label class="settings-row" style="margin-top:8px;padding:6px 0;background:transparent;box-shadow:none"><span>Activado</span><span class="toggle-sw"><input type="checkbox" id="dailyBudgetOnInput" onchange="toggleDailyBudget()"><span class="sw-track"></span></span></label></div>
         <button class="settings-row settings-fold-head" id="notifFoldBtn" type="button" aria-expanded="false" onclick="toggleSettingsFold('notificationSettings',this)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Recordatorios</span><svg class="settings-fold-chevron srow-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="notificationSettings" class="settings-fold-panel" hidden>
           <button id="notifToggleBtn" onclick="toggleLocalNotifications()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> Activar notificaciones</button>
@@ -2410,7 +2467,7 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
         <button class="settings-row settings-fold-head" id="backupFoldBtn" type="button" aria-expanded="false" onclick="toggleSettingsFold('backupSettings',this)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span>Copias de seguridad</span><svg class="settings-fold-chevron srow-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="backupSettings" class="settings-fold-panel" hidden>
           <button onclick="backup()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Descargar copia</button>
-          <button onclick="document.getElementById('restoreFile').click()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg> Restaurar copia</button>
+          <button onclick="openBackupList()"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 9l5-5 5 5"/><path d="M12 4v12"/></svg> Abrir carpeta de copias</button>
         </div>
         <button id="exportPdfBtn" class="settings-row" type="button" onclick="openMonthlyMetrics()" style="display:none"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 17v-3"/><path d="M12 17v-6"/><path d="M16 17v-4"/></svg><span>Métricas mensuales</span><svg class="srow-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
@@ -2494,40 +2551,52 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
   </div>
 </div>
 
-<!-- MODAL ONBOARDING -->
+<!-- MODAL ONBOARDING (permisos, copias y tutorial en uno solo) -->
 <div class="ov" id="ovOnboarding">
   <div class="modal onb-modal">
     <div id="onb0" class="onb-slide onb-active">
-      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/><path d="M14 15h4"/></svg></div>
-      <div class="onb-title">Bienvenido a Flyfinanzas</div>
-      <div class="onb-body">Registrá ingresos, gastos, deudas y cobros. Todo queda en tu teléfono; la copia en tu Google Drive es opcional.</div>
+      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="onb-title">Permisos</div>
+      <div class="onb-body">Activá lo que quieras usar. Podés cambiarlo después en Configuración.</div>
+      <div class="onb-perms">
+        <button class="save" type="button" onclick="onbPermMic()">Micrófono para cargar por voz</button>
+        <button class="save" type="button" onclick="onbPermNotif()">Avisos de vencimientos</button>
+        <button class="save" type="button" onclick="onbPermGyro()">Giroscopio (acceso rápido)</button>
+      </div>
+      <div class="settings-tour-status" id="onbPermStatus"></div>
+    </div>
+    <div id="onbBackup" class="onb-slide">
+      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div class="onb-title">Copias de seguridad</div>
+      <div class="onb-body">Encontré una carpeta con copias guardadas. ¿Querés abrirla y elegir una para restaurar?</div>
+      <div class="onb-perms"><button class="save" type="button" onclick="onbOpenBackups()">Abrir carpeta de copias</button></div>
     </div>
     <div id="onb1" class="onb-slide">
-      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></div>
-      <div class="onb-title">Cargá movimientos por voz</div>
-      <div class="onb-body">Tocá el botón de micrófono y decí algo como "gaste 5000 en supermercado". La app lo interpreta y te muestra el formulario listo para guardar.</div>
+      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/><path d="M14 15h4"/></svg></div>
+      <div class="onb-title">Bienvenido a Flyfinanzas</div>
+      <div class="onb-body">Registrá ingresos, gastos, deudas y cobros. Todo queda en tu teléfono y podés guardar una copia en tu Google Drive.</div>
     </div>
     <div id="onb2" class="onb-slide">
-      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-3"/></svg></div>
-      <div class="onb-title">Seguí tus finanzas</div>
-      <div class="onb-body">En Metricas ves graficos de gastos e ingresos. Activa notificaciones en Configuracion para recordatorios de deudas y avisos de actividad.</div>
+      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></div>
+      <div class="onb-title">Cargá movimientos por voz</div>
+      <div class="onb-body">Tocá el micrófono y decí algo como "gasté 5000 en supermercado". La app arma el movimiento y vos lo confirmás.</div>
     </div>
     <div id="onb3" class="onb-slide">
+      <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-3"/></svg></div>
+      <div class="onb-title">Seguí tus finanzas</div>
+      <div class="onb-body">En Métricas ves gráficos de gastos e ingresos. Deslizá hacia los costados para cambiar de pestaña.</div>
+    </div>
+    <div id="onb4" class="onb-slide">
       <div class="onb-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h9a2 2 0 0 1 2 2v.5l2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 8h7"/><path d="M7 12h10"/><path d="M7 16h6"/></svg></div>
-      <div class="onb-title">Tus categorias</div>
-      <div class="onb-body" style="margin-bottom:10px">Agregá o quitá las que quieras. Siempre podés cambiarlas en Configuracion.</div>
+      <div class="onb-title">Tus categorías</div>
+      <div class="onb-body" style="margin-bottom:10px">Agregá o quitá las que quieras. Siempre podés cambiarlas en Configuración.</div>
       <div id="onbCatChips" class="onb-cat-chips"></div>
       <div class="onb-cat-add">
-        <input id="onbCatInput" type="text" placeholder="Nueva categoria…" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter')onbCatAdd()">
+        <input id="onbCatInput" type="text" placeholder="Nueva categoría…" maxlength="40" autocomplete="off" onkeydown="if(event.key==='Enter')onbCatAdd()">
         <button type="button" onclick="onbCatAdd()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
       </div>
     </div>
-    <div class="onb-dots">
-      <div class="onb-dot onb-dot-active" id="odot0"></div>
-      <div class="onb-dot" id="odot1"></div>
-      <div class="onb-dot" id="odot2"></div>
-      <div class="onb-dot" id="odot3"></div>
-    </div>
+    <div class="onb-dots" id="onbDots"></div>
     <div class="onb-btns">
       <button class="save secondary" style="flex:1;margin:0" onclick="closeOnboarding()">Saltar</button>
       <button class="save" style="flex:1;margin:0" id="onbNextBtn" onclick="nextOnboarding()">Siguiente</button>
@@ -2587,11 +2656,31 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
   </div>
 </div>
 
+<!-- MODAL COPIAS DE SEGURIDAD -->
+<div class="ov" id="ovBackups">
+  <div class="modal">
+    <h3>Copias de seguridad</h3>
+    <div class="g">
+      <div class="sub" id="backupListHint">Elegí una copia para restaurarla.</div>
+      <div id="backupList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <button class="save" style="margin:0;background:var(--glass2);color:var(--txt)" id="backupOpenFolderBtn" onclick="openBackupFolderNative()">Abrir carpeta en Archivos</button>
+      <button class="save" style="margin:0;background:var(--glass2);color:var(--txt)" onclick="document.getElementById('restoreFile').click()">Elegir otro archivo</button>
+    </div>
+    <button class="save" style="background:var(--glass2);color:var(--txt);margin-top:12px" onclick="document.getElementById('ovBackups').classList.remove('show')">Cerrar</button>
+  </div>
+</div>
+
 <!-- MODAL CLOUD -->
 <div class="ov" id="ovCloud">
   <div class="modal">
     <h3><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg> Copia en Google Drive</h3>
     <div class="g">
+      <div class="sub">Elegí una carpeta de tu Google Drive. La app crea sola la carpeta <b>Mi Contabilidad</b> y guarda ahí la copia cada vez que cambiás algo.</div>
+      <button class="save" style="margin:0" onclick="pickDriveFolder()">Elegir carpeta de Drive</button>
+      <div class="sub" id="driveFolderStatus" style="font-weight:800"></div>
+      <button class="save" style="margin:0;background:var(--glass2);color:var(--txt)" onclick="saveDriveFolderNow()">Guardar ahora</button>
+      <details class="adv-drive"><summary class="sub" style="cursor:pointer;font-weight:800">Método avanzado (Apps Script)</summary>
+<div class="g" style="margin-top:10px">
       <div class="sub">Copiá el código, pegalo en Apps Script y ejecutá <b>setupDriveStorage</b> para autorizar Drive. Después implementalo como aplicación web e ingresá la URL terminada en <b>/exec</b>.</div>
       <button class="save" style="margin:0;background:var(--glass2);color:var(--txt)" onclick="copyGsCode()">Copiar código de Drive</button>
       <div class="sub" id="gsCopyStatus" style="font-weight:800"></div>
@@ -2603,6 +2692,8 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
       <button class="save" style="margin:0" onclick="saveCloudNow()">Guardar datos actuales en Drive</button>
       <div class="sub" id="cloudStatus2" style="font-weight:800"></div>
       <div class="sub" style="font-size:.78rem;line-height:1.4;display:flex;gap:6px;align-items:flex-start"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> La URL es como una contraseña: cualquiera que la tenga puede ver y editar tus datos. No la compartas.</div>
+    </div>
+</details>
     </div>
     <button class="save" style="background:var(--glass2);color:var(--txt);margin-top:12px" onclick="document.getElementById('ovCloud').classList.remove('show')">Cerrar</button>
   </div>
@@ -2678,6 +2769,15 @@ body.neo *::-webkit-scrollbar-track{background:#e2d9c3}
     <h3 id="dayTitle"></h3>
     <div class="g" id="dayItems"></div>
     <button class="save" style="background:var(--glass2);color:var(--txt);margin-top:14px" onclick="document.getElementById('ovDay').classList.remove('show')">Cerrar</button>
+  </div>
+</div>
+
+<div class="ov" id="ovMonthDetail">
+  <div class="modal">
+    <h3 id="mdTitle"></h3>
+    <div id="mdBody" style="max-height:62vh;overflow-y:auto"></div>
+    <button class="save" id="mdGo" style="margin-top:14px">Ver movimientos del mes</button>
+    <button class="save" style="background:var(--glass2);color:var(--txt);margin-top:8px" onclick="document.getElementById('ovMonthDetail').classList.remove('show')">Cerrar</button>
   </div>
 </div>
 
@@ -2967,7 +3067,9 @@ const CAT_ICONS={
   tag:'<path d="M12 2 22 12l-10 10L2 12V2Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/>'
 };
 const CAT_ICON_ORDER=['cart','utensils','vegetable','home','bank','medical','health','bus','car','bicycle','fuel','family','gift','plane','paw','drop','beauty','scissors','muscle','shirt','phone','bill','wifi','laptop','gamepad','music','briefcase','wallet','piggy','book','coffee','question','tag'];
-const CAT_COLORS=['#2563eb','#16a34a','#dc2626','#eab308','#f97316','#9333ea','#db2777','#0891b2','#111827','#5b8dfc','#28c76f','#ff9f43','#ea5455','#7367f0','#00cfe8','#20c997','#ff6b9d','#f7b924','#64748b','#92400e'];
+const CAT_COLORS=['#2b6b58','#d9381a','#e8a317','#3d7be0','#4f9a82','#ef6b4a','#f08a24','#26529e','#8cc7ad','#a3321b','#6fb1e8','#c9a227','#e0527a','#6b4fa3','#8a5a2b','#16130f','#1f8a70','#b8860b','#5c7cfa','#8a8271'];
+/* paleta vieja -> equivalente del branding (para categorías que ya la tenían guardada) */
+const CAT_COLOR_MIGRATE={'#2563eb':'#3d7be0','#16a34a':'#2b6b58','#dc2626':'#d9381a','#eab308':'#e8a317','#f97316':'#f08a24','#9333ea':'#6b4fa3','#db2777':'#e0527a','#0891b2':'#6fb1e8','#111827':'#16130f','#5b8dfc':'#5c7cfa','#28c76f':'#4f9a82','#ff9f43':'#f08a24','#ea5455':'#ef6b4a','#7367f0':'#6b4fa3','#00cfe8':'#6fb1e8','#20c997':'#1f8a70','#ff6b9d':'#e0527a','#f7b924':'#c9a227','#64748b':'#8a8271','#92400e':'#8a5a2b'};
 function catIconSvg(key,size){
   const k=CAT_ICONS[key]?key:'tag';
   const s=size||17;
@@ -3005,7 +3107,7 @@ function defaultCatColor(name){
 }
 function catMetaOf(cat){
   const m=state.catMeta&&state.catMeta[cat];
-  if(m&&m.icon&&m.color)return m;
+  if(m&&m.icon&&m.color)return CAT_COLOR_MIGRATE[m.color]?{icon:m.icon,color:CAT_COLOR_MIGRATE[m.color]}:m;
   return {icon:defaultCatIconKey(cat),color:defaultCatColor(cat)};
 }
 function setCatMeta(cat,icon,color){
@@ -3029,7 +3131,16 @@ const MC_DIR='MiContabilidad', MC_FILE='datos-limpios-v1.json';
 const MC_DIRS=['DOCUMENTS','EXTERNAL','DATA']; // intenta visible primero; si Android bloquea, cae a interna
 function mcFS(){ try{ return (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.Filesystem) ? Capacitor.Plugins.Filesystem : null; }catch(e){ return null; } }
 let mcBackupTimer=null;
-function mcAutoBackup(){ if(!mcFS())return; clearTimeout(mcBackupTimer); mcBackupTimer=setTimeout(function(){ mcWrite(MC_FILE, JSON.stringify(state)); }, 600); }
+function pushWidgetSummary(){
+  try{
+    if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.Downloads))return;
+    const ym=todayYM(),ms=(state.movs||[]).filter(m=>monthKey(m.venc||m.fecha)===ym);
+    const ing=ms.filter(isIncome).reduce((s,m)=>s+m.monto,0),gas=ms.filter(isOutflow).reduce((s,m)=>s+m.monto,0);
+    const deu=ms.filter(isPendingOutflow).reduce((s,m)=>s+m.monto,0);
+    Capacitor.Plugins.Downloads.setWidgetData({month:labelMonth(ym),ing:money(ing),gas:money(gas),bal:money(ing-gas),deu:money(deu)});
+  }catch(e){}
+}
+function mcAutoBackup(){ if(!mcFS())return; clearTimeout(mcBackupTimer); mcBackupTimer=setTimeout(function(){ mcWrite(MC_FILE, JSON.stringify(state)); driveFolderSchedule(); pushWidgetSummary(); }, 600); }
 async function mcWrite(name, data){
   const FS=mcFS(); if(!FS)return false;
   for(var i=0;i<MC_DIRS.length;i++){ var dir=MC_DIRS[i];
@@ -4046,7 +4157,7 @@ function saveGoalEdit(){
   save();$('#ovGoal').classList.remove('show');render();
 }
 function dailyBudgetSnapshot(day){
-  const limit=Math.max(0,Number(state.dailyBudget)||0);
+  const limit=state.dailyBudgetOff?0:Math.max(0,Number(state.dailyBudget)||0);
   const date=day||todayISO();
   const spent=(state.movs||[]).filter(m=>isOutflow(m)&&dateOnly(m.fecha)===date).reduce((sum,m)=>sum+(Number(m.monto)||0),0);
   return {limit,spent,remaining:limit-spent,percent:limit?Math.round(spent/limit*100):0};
@@ -4054,10 +4165,16 @@ function dailyBudgetSnapshot(day){
 function updateDailyBudgetSettings(){
   const input=$('#dailyBudgetInput'),status=$('#dailyBudgetStatus');
   if(input)input.value=state.dailyBudget?Number(state.dailyBudget).toLocaleString('es-AR',{maximumFractionDigits:0}):'';
-  if(status)status.textContent=state.dailyBudget?'Límite actual: '+money(state.dailyBudget)+' por día.':'Sin límite diario configurado.';
+  if(status)status.textContent=state.dailyBudgetOff?'Desactivado. No se muestra ni avisa.':(state.dailyBudget?'Límite actual: '+money(state.dailyBudget)+' por día.':'Sin límite diario configurado.');
+  const on=$('#dailyBudgetOnInput');if(on)on.checked=!state.dailyBudgetOff;
+}
+function toggleDailyBudget(){
+  state.dailyBudgetOff=!state.dailyBudgetOff;
+  save();updateDailyBudgetSettings();render();
 }
 function saveDailyBudget(){
   const input=$('#dailyBudgetInput');
+  state.dailyBudgetOff=false;
   state.dailyBudget=Math.max(0,parseMoneyInput(input&&input.value)||0);
   save();updateDailyBudgetSettings();render();
 }
@@ -4089,7 +4206,7 @@ function openSettings(){
   maybeShowSettingsOnboarding();
 }
 function closeSettings(){if(view==='settings')setView('list');}
-function openCloud(){const i=$('#cloudUrl');if(i)i.value=cloudUrl;$('#ovCloud').classList.add('show');}
+function openCloud(){const i=$('#cloudUrl');if(i)i.value=cloudUrl;$('#ovCloud').classList.add('show');updateDriveFolderStatus();}
 function disconnectCloud(){cloudUrl='';localStorage.removeItem('bois_cloud_url_v2');setCloud('Desconectado');}
 function saveCloudNow(){
   const input=$('#cloudUrl')?$('#cloudUrl').value.trim():'';
@@ -4450,7 +4567,8 @@ function dateSepLabel(dISO){
   if(p.length!==3||!p[0]||!p[1]||!p[2])return '';
   const weekdays=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   const weekday=weekdays[new Date(p[0],p[1]-1,p[2]).getDay()];
-  return weekday+' '+p[2]+'/'+p[1]+'/'+p[0];
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return weekday+', '+p[2]+' de '+months[p[1]-1]+' de '+p[0];
 }
 function movSortTime(m){const raw=(m.fecha||m.venc||'').replace(' ','T');const n=Date.parse(raw);return Number.isNaN(n)?0:n}
 function daysUntil(s){
@@ -4721,7 +4839,7 @@ function renderCatManager(){
     const n=catUsage(c);
     const meta=catMetaOf(c);
     return '<div class="cat-row" data-cat-index="'+i+'">'+
-      '<button type="button" class="cat-avatar" data-cat-index="'+i+'" title="Editar nombre, ícono y color" style="background:'+meta.color+'">'+catIconSvg(meta.icon,16)+'</button>'+
+      '<button type="button" class="cat-avatar" data-cat-index="'+i+'" title="Editar nombre, ícono y color" style="--cc:'+meta.color+';background:'+meta.color+'">'+catIconSvg(meta.icon,16)+'</button>'+
       '<span class="cat-name">'+esc(c)+'</span>'+
       '<span class="cat-count">'+n+' mov.</span>'+
       '<button type="button" class="cat-edit" data-cat-index="'+i+'" title="Editar categoría" aria-label="Editar '+esc(c)+'">'+IC.pencil+'</button>'+
@@ -4921,10 +5039,10 @@ function renderCatPickerBox(opts){
     nameField+
     '<div class="icon-grid" id="catIconGrid">'+CAT_ICON_ORDER.map(function(k){
       const sel=k===icon;
-      return '<button type="button" class="icon-opt'+(sel?' selected':'')+'" data-icon="'+k+'" style="'+(sel?'background:'+color+';color:#fff':'')+'">'+catIconSvg(k,17)+'</button>';
+      return '<button type="button" class="icon-opt'+(sel?' selected':'')+'" data-icon="'+k+'" style="'+(sel?'--cc:'+color+';background:'+color+';color:#fff':'')+'">'+catIconSvg(k,17)+'</button>';
     }).join('')+'</div>'+
     '<div class="color-grid" id="catColorGrid">'+CAT_COLORS.map(function(c){
-      return '<button type="button" class="color-opt'+(c===color?' selected':'')+'" data-color="'+c+'" style="background:'+c+'"></button>';
+      return '<button type="button" class="color-opt'+(c===color?' selected':'')+'" data-color="'+c+'" style="--cc:'+c+';background:'+c+'"></button>';
     }).join('')+'</div>'+
     '<div id="catActionStatus" class="cat-status"></div>'+
     '<div class="cat-action-row">'+
@@ -5411,7 +5529,7 @@ function setView(v){
   const count=$('#listCount');
   if(count)count.style.display=v==='settings'?'none':'';
   const lhBar=document.querySelector('.list .lh');if(lhBar)lhBar.classList.toggle('compact',v!=='list');
-  const listBox=document.querySelector('.list');if(listBox)listBox.classList.toggle('split',v==='list');
+  const listBox=document.querySelector('.list');if(listBox){listBox.classList.toggle('split',v==='list'||v==='met');listBox.classList.toggle('met',v==='met');}
   const alertsBox=$('#alerts');if(alertsBox)alertsBox.style.display=v==='list'?'':'none';
   const kpiCards=$('#cards'),goalBox=document.querySelector('.goal');
   if(kpiCards)kpiCards.style.display=v==='list'?'':'none';
@@ -5486,6 +5604,13 @@ function addMov(){
 function togglePago(mid){
   const m=state.movs.find(x=>x.id===mid);
   m.estado=m.estado==='pago'?'impago':'pago';
+  /* al pagar, el movimiento pasa a la fecha de pago; al deshacer vuelve a la original (el vencimiento no cambia) */
+  if(m.estado==='pago'){
+    if(m.fechaOrig===undefined)m.fechaOrig=m.fecha||'';
+    m.fecha=nowStamp();
+  }else if(m.fechaOrig!==undefined){
+    m.fecha=m.fechaOrig;delete m.fechaOrig;
+  }
   playAppSound(m.estado==='pago'?'movement':'nav');
   save();render();
 }
@@ -6233,6 +6358,42 @@ function renderCalendar(ym){
   $('#calendar').innerHTML=html;
 }
 
+
+function openMonthDetail(ym){
+  const ms=(state.movs||[]).filter(m=>monthKey(m.venc||m.fecha)===ym);
+  const ing=ms.filter(isIncome).reduce((a,m)=>a+m.monto,0);
+  const outs=ms.filter(isOutflow);
+  const gas=outs.reduce((a,m)=>a+m.monto,0);
+  const deu=ms.filter(isPendingOutflow).reduce((a,m)=>a+m.monto,0);
+  const cobrar=ms.filter(isReceivablePending).reduce((a,m)=>a+m.monto,0);
+  const p=ym.split('-').map(Number);
+  const dim=new Date(p[0],p[1],0).getDate();
+  const cur=ym===todayYM();
+  const days=cur?new Date().getDate():dim;
+  const byCat={};
+  outs.forEach(m=>{(byCat[m.cat]=byCat[m.cat]||{monto:0,cant:0});byCat[m.cat].monto+=m.monto;byCat[m.cat].cant++;});
+  const cats=Object.keys(byCat).map(k=>({cat:k,monto:byCat[k].monto,cant:byCat[k].cant})).sort((a,b)=>b.monto-a.monto).slice(0,6);
+  const top=outs.slice().sort((a,b)=>b.monto-a.monto).slice(0,5);
+  const kp=(l,v,c)=>'<div class="md-kpi"><div class="l">'+l+'</div><div class="v"'+(c?' style="color:'+c+'"':'')+'>'+v+'</div></div>';
+  let h='<div class="md-kpis">'+kp('Ingresos',money(ing),'var(--c-ing)')+kp('Salidas',money(gas),'var(--rojo)')+kp('Balance',money(ing-gas))+kp('Deuda',money(deu))+'</div>';
+  h+='<div class="md-line"><span>Movimientos</span><b>'+ms.length+'</b></div>';
+  h+='<div class="md-line"><span>Gasto promedio por día</span><b>'+money(Math.round(gas/Math.max(1,days)))+'</b></div>';
+  if(cobrar>0)h+='<div class="md-line"><span>Por cobrar</span><b>'+money(cobrar)+'</b></div>';
+  if(cats.length){
+    h+='<div class="md-h">Por categoría</div>'+cats.map(c=>{
+      const pc=gas?Math.round(c.monto/gas*100):0,cm=catMetaOf(c.cat);
+      return '<div class="catrow"><div class="top"><span style="display:flex;align-items:center;gap:8px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+cm.color+'"></i>'+esc(c.cat)+'</span><span>'+money(c.monto)+' · '+pc+'%</span></div><div class="tr"><i style="width:'+pc+'%;background:'+cm.color+'"></i></div></div>';
+    }).join('');
+  }
+  if(top.length){
+    h+='<div class="md-h">Mayores gastos</div>'+top.map(m=>'<div class="md-line"><span>'+esc(m.desc)+' <small>'+dateOnly(m.fecha).split('-').reverse().slice(0,2).join('/')+'</small></span><b>'+money(m.monto)+'</b></div>').join('');
+  }
+  if(!ms.length)h+='<div class="sub" style="margin-top:10px">Sin movimientos este mes.</div>';
+  $('#mdTitle').textContent=labelMonth(ym);
+  $('#mdBody').innerHTML=h;
+  $('#mdGo').onclick=function(){$('#ovMonthDetail').classList.remove('show');selectMetricMonth(ym);setView('list');};
+  $('#ovMonthDetail').classList.add('show');
+}
 function selectMetricMonth(ym){
   const sel=$('#monthSel');
   if(!sel)return;
@@ -6323,6 +6484,11 @@ function renderMetrics(ym){
     '<line x1="'+left+'" y1="'+base+'" x2="'+(W-right)+'" y2="'+base+'" style="stroke:var(--line)" stroke-width="1"/>';
   const svg='<svg class="msvg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">'+grid+axis+bars+'</svg>';
 
+  const barsHtml='<div class="mrows">'+data.map(d=>{
+    const mk=(v,c)=>'<div class="mb"><i style="width:'+Math.max(1,v/maxV*68).toFixed(1)+'%;background:'+c+'"></i><b>'+(v>0?moneyShort(v):'')+'</b></div>';
+    return '<div class="mrow"><div class="mm">'+esc(MESES[+d.k.slice(5,7)-1].slice(0,3))+'</div><div class="mbars">'+mk(d.ing,'var(--chart-ing)')+mk(d.gas,'var(--chart-gas)')+mk(d.fij,'var(--chart-fixed)')+'</div></div>';
+  }).join('')+'</div>';
+
   let pieHtml='';
   if(catsCurrent.length && totCurrent>0){
     const colors=['var(--chart-1)','var(--chart-2)','var(--chart-3)','var(--chart-4)','var(--chart-5)','var(--chart-6)','var(--chart-7)','var(--chart-8)'];
@@ -6346,14 +6512,13 @@ function renderMetrics(ym){
       return '<div class="catrow"><div class="top"><span style="display:flex;align-items:center;gap:8px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+color+'"></i>'+esc(c.cat)+'</span><span>'+money(c.monto)+' · '+pc+'%</span></div><div class="sub" style="margin-bottom:5px">'+c.cant+' movimiento'+(c.cant===1?'':'s')+' en el mes</div><div class="tr"><i style="width:'+pc+'%;background:'+color+'"></i></div></div>';
     }).join('');
     const usedCats=catsCurrent.map(c=>esc(c.cat)).join(' · ');
-    pieHtml='<div class="mh" style="margin-top:18px">Resumen de gastos del mes actual · '+labelMonth(currentYm)+'</div>'+
-      '<div class="sub" style="margin-bottom:10px">Categorías usadas este mes: '+usedCats+'</div>'+
+    pieHtml='<div class="sub" style="margin-bottom:10px">Categorías usadas este mes: '+usedCats+'</div>'+
       '<div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap">'+
         '<div style="flex:0 0 240px;max-width:240px;width:100%"><svg class="msvg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">'+slices+'<circle cx="100" cy="100" r="36" fill="var(--glass)" stroke="var(--line)" stroke-width="1"/><text x="100" y="96" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--muted)">Total</text><text x="100" y="114" text-anchor="middle" font-size="12" font-weight="900" style="fill:var(--txt)">'+esc(money(totCurrent))+'</text></svg></div>'+
         '<div style="flex:1;min-width:260px">'+legend+'</div>'+
       '</div>';
   } else {
-    pieHtml='<div class="mh" style="margin-top:18px">Resumen de gastos del mes actual · '+labelMonth(currentYm)+'</div><div class="sub">Sin gastos cargados en el mes actual.</div>';
+    pieHtml='<div class="sub">Sin gastos cargados en el mes actual.</div>';
   }
 
   const selectedYear=selectedYm.slice(0,4);
@@ -6383,8 +6548,7 @@ function renderMetrics(ym){
   }).join('');
   const annualHtml='<div class="year-summary">'+
     '<div class="year-summary-head">'+
-      '<div class="mh" style="margin:0">Año '+selectedYear+'</div>'+
-      '<div style="display:flex;gap:16px;align-items:flex-end">'+
+      '<div style="display:flex;gap:16px;align-items:flex-end;width:100%">'+
         '<div class="year-summary-total"><div class="l">Total gastos</div><div class="v">'+money(yearTotal)+'</div></div>'+
         '<div class="year-summary-total"><div class="l">Total ingresos</div><div class="v" style="color:var(--c-ing)">'+money(yearIngTotal)+'</div></div>'+
       '</div>'+
@@ -6397,20 +6561,21 @@ function renderMetrics(ym){
     '</div>'+
   '</div>';
 
+  const blk=(t,b)=>'<section class="mblock"><div class="mblock-h">'+t+'</div><div class="mblock-b">'+b+'</div></section>';
   $('#metrics').innerHTML=
     '<div class="mstats">'+
-      '<div class="mstat"><div class="l">Balance promedio</div><div class="v" style="color:'+(balProm>=0?'var(--azul)':'var(--rojo)')+'">'+money(balProm)+'</div></div>'+
-      '<div class="mstat"><div class="l">Mes de mayor gasto</div><div class="v">'+(topGasMes?shortMonth(topGasMes.k):'-')+'</div></div>'+
-      '<div class="mstat"><div class="l">Categoría más usada</div>'+(topCat?(()=>{const cm=catMetaOf(topCat.cat);return '<div class="mstat-cat"><span class="mstat-cat-ico" style="background:'+cm.color+'">'+catIconSvg(cm.icon,20)+'</span><span class="mstat-cat-name">'+esc(topCat.cat)+'</span></div>';})():'<div class="v">-</div>')+'</div>'+
+      '<div class="mstat"><div class="l">Balance promedio</div><div class="mbody"><div class="v" style="color:'+(balProm>=0?'var(--azul)':'var(--rojo)')+'">'+money(balProm)+'</div></div></div>'+
+      '<div class="mstat"><div class="l">Mes de mayor gasto</div><div class="mbody"><div class="v">'+(topGasMes?MESES[+topGasMes.k.slice(5,7)-1].slice(0,3):'-')+'</div>'+(topGasMes?'<div class="msub">'+topGasMes.k.slice(0,4)+'</div>':'')+'</div></div>'+
+      '<div class="mstat"><div class="l">Categoría más usada</div>'+(topCat?(()=>{const cm=catMetaOf(topCat.cat);return '<div class="mbody"><div class="mstat-cat"><span class="mstat-cat-ico" style="background:'+cm.color+'">'+catIconSvg(cm.icon,20)+'</span><span class="mstat-cat-name">'+esc(topCat.cat)+'</span></div></div>';})():'<div class="mbody"><div class="v">-</div></div>')+'</div>'+
     '</div>'+
-    '<div class="mh">Últimos '+months.length+' meses</div>'+
+    blk('Últimos '+months.length+' meses',
     '<div class="mlegend"><span><i style="background:var(--chart-ing)"></i>Ingresos</span><span><i style="background:var(--chart-gas)"></i>Salidas</span><span><i style="background:var(--chart-fixed)"></i>Gastos fijos</span></div>'+
-    svg+
-    pieHtml+
-    annualHtml;
+    barsHtml)+
+    blk('Gastos de '+labelMonth(currentYm),pieHtml)+
+    blk('Año '+selectedYear,annualHtml);
 
   document.querySelectorAll('#metrics .year-month').forEach(btn=>{
-    btn.addEventListener('click',()=>selectMetricMonth(btn.dataset.ym));
+    btn.addEventListener('click',()=>openMonthDetail(btn.dataset.ym));
   });
 }
 
@@ -6773,6 +6938,88 @@ async function openMonthlyPdfFile(){
   }catch(e){console.error('Abrir PDF:',e);alert('El archivo quedó guardado, pero no encontré una aplicación para abrir PDF.');}
 }
 
+/* ===== Lista de copias y carpeta de Drive ===== */
+async function listBackupFiles(){
+  const FS=mcFS();if(!FS)return [];
+  const out=[],seen=new Set();
+  for(const dir of MC_DIRS){
+    try{
+      const r=await FS.readdir({path:MC_DIR,directory:dir});
+      (r.files||[]).forEach(f=>{
+        const name=typeof f==='string'?f:f.name;
+        if(!/\.json$/i.test(name)||seen.has(name))return;
+        seen.add(name);out.push({name,dir,mtime:(f&&f.mtime)||0});
+      });
+    }catch(e){}
+  }
+  return out.sort((a,b)=>(b.mtime-a.mtime)||b.name.localeCompare(a.name));
+}
+async function openBackupList(){
+  const list=$('#backupList'),hint=$('#backupListHint'),openBtn=$('#backupOpenFolderBtn');
+  $('#ovBackups').classList.add('show');
+  if(!mcFS()){
+    if(list)list.innerHTML='';
+    if(hint)hint.textContent='Elegí un archivo de copia para restaurarlo.';
+    if(openBtn)openBtn.style.display='none';
+    return;
+  }
+  if(openBtn)openBtn.style.display='';
+  const files=await listBackupFiles();
+  if(hint)hint.textContent=files.length?'Tocá una copia para restaurarla.':'Todavía no hay copias en la carpeta.';
+  if(list)list.innerHTML=files.map((f,i)=>'<button class="save" style="margin:0;background:var(--glass2);color:var(--txt);text-align:left" onclick="restoreBackupFile('+i+')">'+esc(f.name)+'</button>').join('');
+  window.__backupFiles=files;
+}
+async function restoreBackupFile(i){
+  const f=(window.__backupFiles||[])[i];if(!f)return;
+  if(!confirm('Restaurar "'+f.name+'"?\n\nSe reemplazan los datos actuales por los de esa copia.'))return;
+  try{
+    const r=await mcFS().readFile({path:MC_DIR+'/'+f.name,directory:f.dir,encoding:'utf8'});
+    const imported=JSON.parse(r.data);
+    if(!imported||typeof imported!=='object'||!Array.isArray(imported.movs))throw new Error('Formato inválido');
+    state=mergeImportedCategories(imported);
+    ensureCats();migrateServiceCategories();ensureDateTimes();if(zeroExcedentesThroughJune2026()){}
+    save();buildMonths();render();
+    $('#ovBackups').classList.remove('show');
+    const onb=$('#ovOnboarding');if(onb&&onb.classList.contains('show')){onbSlide=Math.min(onbSlide+1,onbOrder.length-1);updateOnbSlide();}
+    alert('Copia restaurada.');
+  }catch(e){alert('No pude leer esa copia.');}
+}
+async function openBackupFolderNative(){
+  const dl=downloadsPlugin();
+  try{if(dl)await dl.openBackupFolder();}catch(e){alert('No pude abrir la carpeta. Está en Documentos > MiContabilidad.');}
+}
+async function updateDriveFolderStatus(){
+  const e=$('#driveFolderStatus'),dl=downloadsPlugin();
+  if(!e)return;
+  if(!dl){e.textContent='La carpeta de Drive se elige desde la app instalada en el celular.';return;}
+  try{
+    const r=await dl.getBackupFolder();
+    e.textContent=r.uri?'Carpeta elegida. Se guarda sola en Mi Contabilidad.':'Todavía no elegiste carpeta.';
+    const row=$('#cloudStatusRow');
+    if(row&&!cloudUrl)row.textContent=r.uri?'Conectado':'No conectado';
+  }catch(x){e.textContent='';}
+}
+async function pickDriveFolder(){
+  const dl=downloadsPlugin();
+  if(!dl){alert('Esto funciona en la app instalada en el celular.');return;}
+  try{await dl.pickBackupFolder();await driveFolderWrite();updateDriveFolderStatus();alert('Listo. La copia se guarda en la carpeta Mi Contabilidad de esa ubicación.');}
+  catch(e){updateDriveFolderStatus();}
+}
+let driveFolderTimer=null;
+async function driveFolderWrite(){
+  const dl=downloadsPlugin();if(!dl)return false;
+  try{
+    const r=await dl.getBackupFolder();if(!r.uri)return false;
+    await dl.saveToBackupFolder({name:'backup.json',data:JSON.stringify(state)});
+    return true;
+  }catch(e){console.error('Carpeta de Drive:',e);return false;}
+}
+function driveFolderSchedule(){clearTimeout(driveFolderTimer);driveFolderTimer=setTimeout(driveFolderWrite,1500);}
+async function saveDriveFolderNow(){
+  const ok=await driveFolderWrite();
+  alert(ok?'Copia guardada.':'Primero elegí una carpeta de Drive.');
+}
+
 /* ============ ONBOARDING ============ */
 const ONB_KEY='bois_onboarded_v1';
 const SETTINGS_ONB_KEY='bois_settings_onboarded_v1';
@@ -6784,6 +7031,7 @@ function showSettingsOnboarding(){
   const ov=$('#ovSettingsOnboarding');if(ov)ov.classList.add('show');
 }
 function maybeShowSettingsOnboarding(){
+  return; /* el tutorial de configuración se unificó con el inicial */
   if(!localStorage.getItem(ONB_KEY)||localStorage.getItem(SETTINGS_ONB_KEY))return;
   setTimeout(()=>{if(view==='settings'&&!document.querySelector('.ov.show'))showSettingsOnboarding();},450);
 }
@@ -6822,34 +7070,48 @@ async function settingsTourGyroscope(){
   if(!isShakeEnabled())await toggleShakeFeature();
   setSettingsTourStatus(isShakeEnabled()?'Giroscopio activado.':'No se pudo activar en este dispositivo.');
 }
+let onbOrder=[],onbBackupFound=false;
 function showOnboarding(){
+  onbOrder=['onb0'].concat(onbBackupFound?['onbBackup']:[],['onb1','onb2','onb3','onb4']);
   onbSlide=0;
   updateOnbSlide();
   $('#ovOnboarding').classList.add('show');
 }
 function nextOnboarding(){
-  if(onbSlide<3){onbSlide++;updateOnbSlide();}
+  if(onbSlide<onbOrder.length-1){onbSlide++;updateOnbSlide();}
   else{closeOnboarding();}
 }
 function updateOnbSlide(){
-  [0,1,2,3].forEach(i=>{
-    const s=$('#onb'+i),d=$('#odot'+i);
-    if(s)s.classList.toggle('onb-active',i===onbSlide);
-    if(d)d.classList.toggle('onb-dot-active',i===onbSlide);
-  });
+  ['onb0','onbBackup','onb1','onb2','onb3','onb4'].forEach(k=>{const e=$('#'+k);if(e)e.classList.toggle('onb-active',k===onbOrder[onbSlide]);});
+  const dots=$('#onbDots');
+  if(dots)dots.innerHTML=onbOrder.map((k,i)=>'<span class="onb-dot'+(i===onbSlide?' onb-dot-active':'')+'"></span>').join('');
   const btn=$('#onbNextBtn');
-  if(btn)btn.textContent=onbSlide===3?'Empezar':'Siguiente';
-  if(onbSlide===3)renderOnbCats();
+  if(btn)btn.textContent=onbSlide===onbOrder.length-1?'Empezar':'Siguiente';
+  if(onbOrder[onbSlide]==='onb4')renderOnbCats();
 }
+function setOnbPermStatus(t){const e=$('#onbPermStatus');if(e)e.textContent=t;}
+async function onbPermMic(){await requestMicPermission();setOnbPermStatus('Micrófono listo.');}
+async function onbPermNotif(){
+  if(!loadNotificationSettings().enabled)await toggleLocalNotifications();
+  setOnbPermStatus(loadNotificationSettings().enabled?'Avisos activados.':'Podés activarlos más tarde en Configuración.');
+}
+async function onbPermGyro(){
+  if(!isShakeEnabled())await toggleShakeFeature();
+  setOnbPermStatus(isShakeEnabled()?'Giroscopio activado.':'No se pudo activar en este dispositivo.');
+}
+function onbOpenBackups(){openBackupList();}
 function closeOnboarding(){
   localStorage.setItem(ONB_KEY,'1');
+  localStorage.setItem(SETTINGS_ONB_KEY,'1');
   const ov=$('#ovOnboarding');
   if(ov)ov.classList.remove('show');
   fillCats('#fCat',tipo);
   render();
 }
-function maybeShowOnboarding(){
-  if(!localStorage.getItem(ONB_KEY))setTimeout(showOnboarding,600);
+async function maybeShowOnboarding(){
+  if(localStorage.getItem(ONB_KEY))return;
+  try{onbBackupFound=(await listBackupFiles()).length>0;}catch(e){onbBackupFound=false;}
+  setTimeout(showOnboarding,400);
 }
 function renderOnbCats(){
   const el=$('#onbCatChips');
@@ -7104,7 +7366,98 @@ updateBottomNav(view);
 updateFeaturesUI();
 refreshMicStatusRow();
 maybeShowOnboarding();
+pushWidgetSummary();
 scheduleSmartNotifications();
+
+/* barra inferior: se oculta al deslizar hacia abajo, reaparece al subir; swipe lateral cambia de pestaña */
+(function(){
+  const nav=document.getElementById('appBottomNav');if(!nav)return;
+  let lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    const y=window.scrollY,d=y-lastY;
+    if(Math.abs(d)<8)return;
+    const hide=d>0&&y>60;
+    nav.classList.toggle('nav-hidden',hide);document.body.classList.toggle('nav-away',hide);
+    lastY=y;
+  },{passive:true});
+  const order=['list','cal','met','settings'];
+  const targets=()=>Array.from(document.body.children).filter(el=>el.matches('main,section,div,footer')&&!el.matches('.ov,.blob-shape,.fab-group,.kmenu,.app-bottom-nav,.thememenu')&&el.getBoundingClientRect().height>0);
+  let sx=0,sy=0,ok=false,drag=false,t0=0,dxNow=0,els=[];
+  const setX=(x,anim)=>els.forEach(el=>{el.style.transition=anim?'transform .2s ease, opacity .2s ease':'none';el.style.transform=x?'translateX('+x+'px)':'';el.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/(window.innerWidth*1.1))):'';});
+  const clear=()=>{els.forEach(el=>{el.style.transition='';el.style.transform='';el.style.opacity='';});els=[];};
+  document.addEventListener('touchstart',function(e){
+    const t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();drag=false;dxNow=0;
+    ok=e.touches.length===1&&!e.target.closest('.ov.show,.modal,.kmenu,input,select,textarea,.cal-scroll,[data-noswipe]');
+    if(ok){let n=e.target;while(n&&n!==document.body){if(n.scrollWidth>n.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(n).overflowX)){ok=false;break}n=n.parentElement}}
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!ok)return;
+    const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(!drag){
+      if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){ok=false;return;}
+      if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.5){drag=true;els=targets();}
+      else return;
+    }
+    const cur=order.indexOf(view),next=order[cur+(dx<0?1:-1)];
+    dxNow=next===undefined?dx*0.25:dx;
+    setX(dxNow,false);
+  },{passive:true});
+  function end(){
+    if(!ok||!drag){ok=false;return;}
+    ok=false;drag=false;
+    const dx=dxNow,fast=Math.abs(dx)/Math.max(1,Date.now()-t0)>0.5;
+    const cur=order.indexOf(view),next=order[cur+(dx<0?1:-1)];
+    if(next===undefined||(Math.abs(dx)<window.innerWidth*0.28&&!(fast&&Math.abs(dx)>40))){setX(0,true);setTimeout(clear,220);return;}
+    const W=window.innerWidth*(dx<0?-1:1);
+    setX(W,true);
+    setTimeout(function(){
+      playAppSound('nav');navigateApp(next);
+      nav.classList.remove('nav-hidden');document.body.classList.remove('nav-away');
+      els=targets();setX(-W,false);
+      void document.body.offsetWidth;
+      setX(0,true);
+      setTimeout(clear,230);
+    },190);
+  }
+  document.addEventListener('touchend',end,{passive:true});
+  document.addEventListener('touchcancel',end,{passive:true});
+})();
+
+/* listas desplegables con el branding Kyro Neo */
+(function(){
+  let menu=null,cur=null;
+  function close(){if(menu){menu.remove();menu=null;cur=null;}}
+  function open(sel){
+    close();cur=sel;
+    const host=sel.closest('.monthsel-wrap')||sel;
+    const r=host.getBoundingClientRect();
+    menu=document.createElement('div');menu.className='kmenu';
+    Array.from(sel.options).forEach(o=>{
+      const b=document.createElement('button');b.type='button';b.textContent=o.textContent;
+      if(o.value===sel.value)b.classList.add('sel');
+      b.onclick=function(e){e.stopPropagation();sel.value=o.value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));close();};
+      menu.appendChild(b);
+    });
+    document.body.appendChild(menu);
+    const w=Math.max(r.width,170);
+    menu.style.minWidth=w+'px';
+    let left=Math.min(Math.max(8,r.left),window.innerWidth-menu.offsetWidth-8);
+    let top=r.bottom+8;
+    if(top+menu.offsetHeight>window.innerHeight-8)top=Math.max(8,r.top-menu.offsetHeight-8);
+    menu.style.left=left+'px';menu.style.top=top+'px';
+    const s=menu.querySelector('.sel');if(s)menu.scrollTop=s.offsetTop-menu.clientHeight/2+s.offsetHeight/2;
+  }
+  function intercept(e){
+    if(!document.body.classList.contains('neo'))return;
+    const sel=e.target.closest&&e.target.closest('select');
+    if(!sel||sel.multiple||sel.disabled)return;
+    e.preventDefault();e.stopPropagation();
+    if(e.type==='click')open(sel);
+  }
+  ['mousedown','pointerdown','click'].forEach(t=>document.addEventListener(t,intercept,true));
+  document.addEventListener('click',function(e){if(menu&&!e.target.closest('.kmenu'))close();});
+  window.addEventListener('scroll',function(e){if(menu&&!(e.target&&e.target.closest&&e.target.closest('.kmenu')))close();},true);
+})();
 </script>
 </body>
 </html>

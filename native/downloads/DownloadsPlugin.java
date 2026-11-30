@@ -1,6 +1,12 @@
 package com.ciro.flyfinanzas;
 
 import android.Manifest;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.provider.DocumentsContract;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.annotation.ActivityCallback;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
@@ -123,6 +129,130 @@ public class DownloadsPlugin extends Plugin {
         result.put("name", name);
         result.put("uri", uri.toString());
         call.resolve(result);
+    }
+
+    /* ===== Copia en una carpeta elegida (Drive u otra) ===== */
+    private static final String PREFS = "flyfinanzas_backup";
+    private static final String PREF_TREE = "tree_uri";
+    private static final String SUBFOLDER = "Mi Contabilidad";
+
+    private SharedPreferences prefs() {
+        return getContext().getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE);
+    }
+
+    @PluginMethod
+    public void pickBackupFolder(PluginCall call) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+        startActivityForResult(call, intent, "pickBackupFolderResult");
+    }
+
+    @ActivityCallback
+    private void pickBackupFolderResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
+            call.reject("No elegiste ninguna carpeta.");
+            return;
+        }
+        Uri tree = result.getData().getData();
+        try {
+            getContext().getContentResolver().takePersistableUriPermission(tree,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (Exception ignored) { }
+        prefs().edit().putString(PREF_TREE, tree.toString()).apply();
+        JSObject out = new JSObject();
+        out.put("uri", tree.toString());
+        call.resolve(out);
+    }
+
+    @PluginMethod
+    public void getBackupFolder(PluginCall call) {
+        String tree = prefs().getString(PREF_TREE, null);
+        JSObject out = new JSObject();
+        out.put("uri", tree == null ? "" : tree);
+        call.resolve(out);
+    }
+
+    @PluginMethod
+    public void clearBackupFolder(PluginCall call) {
+        prefs().edit().remove(PREF_TREE).apply();
+        call.resolve();
+    }
+
+    private Uri findChild(ContentResolver resolver, Uri tree, String parentId, String name) {
+        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, parentId);
+        try (Cursor c = resolver.query(children, new String[] {
+            DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME }, null, null, null)) {
+            if (c == null) return null;
+            while (c.moveToNext()) {
+                if (name.equals(c.getString(1))) return DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0));
+            }
+        } catch (Exception ignored) { }
+        return null;
+    }
+
+    @PluginMethod
+    public void saveToBackupFolder(PluginCall call) {
+        String saved = prefs().getString(PREF_TREE, null);
+        String name = call.getString("name", "backup.json");
+        String data = call.getString("data");
+        if (saved == null) { call.reject("Todavía no elegiste una carpeta."); return; }
+        if (data == null) { call.reject("No hay datos para guardar."); return; }
+        try {
+            ContentResolver resolver = getContext().getContentResolver();
+            Uri tree = Uri.parse(saved);
+            String rootId = DocumentsContract.getTreeDocumentId(tree);
+            Uri rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, rootId);
+            Uri folder = findChild(resolver, tree, rootId, SUBFOLDER);
+            if (folder == null) folder = DocumentsContract.createDocument(resolver, rootUri, DocumentsContract.Document.MIME_TYPE_DIR, SUBFOLDER);
+            if (folder == null) throw new IllegalStateException("No se pudo crear la carpeta.");
+            String folderId = DocumentsContract.getDocumentId(folder);
+            Uri file = findChild(resolver, tree, folderId, name);
+            if (file == null) file = DocumentsContract.createDocument(resolver, folder, "application/json", name);
+            if (file == null) throw new IllegalStateException("No se pudo crear el archivo.");
+            try (OutputStream stream = resolver.openOutputStream(file, "wt")) {
+                if (stream == null) throw new IllegalStateException("No se pudo abrir el archivo.");
+                stream.write(data.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            call.resolve();
+        } catch (Exception error) {
+            call.reject("No se pudo guardar en la carpeta elegida.", error);
+        }
+    }
+
+    @PluginMethod
+    public void openBackupFolder(PluginCall call) {
+        try {
+            Uri dir = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents/MiContabilidad");
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(dir, "vnd.android.document/directory");
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (Exception error) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                    DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Documents/MiContabilidad"));
+                getActivity().startActivity(intent);
+                call.resolve();
+            } catch (Exception second) {
+                call.reject("No pude abrir la carpeta de copias.", second);
+            }
+        }
+    }
+
+    @PluginMethod
+    public void setWidgetData(PluginCall call) {
+        SharedPreferences.Editor e = getContext().getSharedPreferences(SummaryWidgetProvider.PREFS, android.content.Context.MODE_PRIVATE).edit();
+        for (String k : new String[] { "month", "ing", "gas", "bal", "deu" }) {
+            String v = call.getString(k);
+            if (v != null) e.putString(k, v);
+        }
+        e.apply();
+        SummaryWidgetProvider.updateAll(getContext());
+        call.resolve();
     }
 
     @PluginMethod

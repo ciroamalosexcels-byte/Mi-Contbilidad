@@ -74,6 +74,24 @@ jobs:
             cp native/widget/bg_widget_$t.xml android/app/src/main/res/drawable/bg_widget_$t.xml
           done
 
+      - name: Instalar widget de resumen
+        run: |
+          cp native/widget/SummaryWidgetProvider.java android/app/src/main/java/com/ciro/flyfinanzas/SummaryWidgetProvider.java
+          cp native/widget/widget_summary.xml android/app/src/main/res/layout/widget_summary.xml
+          cp native/widget/summary_widget_info.xml android/app/src/main/res/xml/summary_widget_info.xml
+          cp native/widget/bg_widget_neo_card.xml android/app/src/main/res/drawable/bg_widget_neo_card.xml
+          for t in ing gas bal deu; do
+            cp native/widget/bg_widget_tile_$t.xml android/app/src/main/res/drawable/bg_widget_tile_$t.xml
+          done
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          grep -q "SummaryWidgetProvider" $MANIFEST || sed -i 's|</application>|    <receiver android:name=".SummaryWidgetProvider" android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/summary_widget_info"/>
+        </receiver>
+    </application>|' $MANIFEST
+
       - name: Instalar ImageMagick
         run: |
           sudo apt-get update
@@ -85,11 +103,11 @@ jobs:
           for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
             mkdir -p android/app/src/main/res/$dir
           done
-          convert Logo-App.jpg -resize 48x48   android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-          convert Logo-App.jpg -resize 72x72   android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-          convert Logo-App.jpg -resize 96x96   android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          convert Logo-App.jpg -resize 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-          convert Logo-App.jpg -resize 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          convert Logo-App-squircle.png -background none -resize 48x48 android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          convert Logo-App-squircle.png -background none -resize 72x72 android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          convert Logo-App-squircle.png -background none -resize 96x96 android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          convert Logo-App-squircle.png -background none -resize 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          convert Logo-App-squircle.png -background none -resize 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp android/app/src/main/res/mipmap-mdpi/ic_launcher.png android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
           cp android/app/src/main/res/mipmap-hdpi/ic_launcher.png android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
           cp android/app/src/main/res/mipmap-xhdpi/ic_launcher.png android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png

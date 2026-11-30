@@ -35,17 +35,9 @@ public class QuickVoiceWidgetProvider extends AppWidgetProvider {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String theme = prefs.getString(PREF_THEME, "light");
 
-        int bgRes;
+        /* el widget siempre usa el branding Kyro Neo, sin importar el tema de la app */
+        int bgRes = R.drawable.bg_widget_neo;
         int iconRes = R.drawable.ic_widget_mic;
-        switch (theme) {
-            case "dark": bgRes = R.drawable.bg_widget_oscuro; break;
-            case "win": bgRes = R.drawable.bg_widget_win; break;
-            case "matrix": bgRes = R.drawable.bg_widget_matrix; break;
-            case "neo": bgRes = R.drawable.bg_widget_neo; iconRes = R.drawable.ic_widget_mic_dark; break;
-            case "blob": bgRes = R.drawable.bg_widget_blob; break;
-            case "mosca": bgRes = R.drawable.bg_widget_mosca; iconRes = R.drawable.ic_widget_mic_pixel; break;
-            default: bgRes = R.drawable.bg_widget_claro; break;
-        }
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_quick_voice);
         views.setInt(R.id.widget_mic_button, "setBackgroundResource", bgRes);
