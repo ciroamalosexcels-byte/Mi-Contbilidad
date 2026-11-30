@@ -1181,7 +1181,7 @@ body.neo .monthsel.monthpill .navm{
   border:none!important;
   box-shadow:none!important;
 }
-body.neo .monthsel.monthpill .navm:hover{background:#bee9ff!important}
+@media (hover:hover){body.neo .monthsel.monthpill .navm:hover{background:#bee9ff!important}}
 
 /* Botones neo-brutalistas */
 body.neo button,body.neo .themebtn,body.neo .navm,body.neo .vbtn,body.neo .ico,
@@ -1194,7 +1194,7 @@ body.neo .catbtn,body.neo .goal-more,body.neo footer button{
   text-shadow:none!important;
   transition:transform .1s,box-shadow .1s,background .1s!important;
 }
-body.neo button:hover,body.neo .ico:hover,body.neo .vbtn:hover{background:#bee9ff!important}
+@media (hover:hover){body.neo button:hover,body.neo .ico:hover,body.neo .vbtn:hover{background:#bee9ff!important}}
 body.neo button:active{
   transform:translate(2px,2px)!important;
   box-shadow:0 0 0 #000!important;
@@ -1213,7 +1213,7 @@ body.neo .voicetrigger,body.neo .fab-add,body.neo .fab-mic{
   text-shadow:none!important;
 }
 body.neo .bigadd:hover,body.neo .modal .save:hover,body.neo .interpbtn:hover,
-body.neo .micbtn:hover,body.neo .fab-add:hover,body.neo .fab-mic:hover{background:#bee9ff!important}
+@media (hover:hover){body.neo .micbtn:hover,body.neo .fab-add:hover,body.neo .fab-mic:hover{background:#bee9ff!important}}
 body.neo .fab-add,body.neo .fab-mic{border-radius:22px!important}
 
 /* Campos y selectores */
@@ -1854,14 +1854,14 @@ body.neo button,body.neo .themebtn,body.neo .navm,body.neo .vbtn,body.neo .ico,b
   background:#fffaf0!important;color:#16130f!important;border:0!important;box-shadow:3px 3px 0 #16130f!important;border-radius:999px!important;font-weight:800!important;
   transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background .15s ease,color .15s ease!important;
 }
-body.neo button:hover,body.neo .ico:hover,body.neo .vbtn:hover{background:#ffe14d!important;transform:translate(-1px,-1px)!important;box-shadow:4px 5px 0 #16130f!important}
+@media (hover:hover){body.neo button:hover,body.neo .ico:hover,body.neo .vbtn:hover{background:#ffe14d!important;transform:translate(-1px,-1px)!important;box-shadow:4px 5px 0 #16130f!important}}
 body.neo button:active{transform:translate(2px,2px)!important;box-shadow:0 0 0 #16130f!important}
 body.neo .vbtn.on,body.neo .seg-tabs button.on,body.neo .bigadd,body.neo .modal .save,body.neo .interpbtn,body.neo .micbtn,
 body.neo .voicetrigger,body.neo .fab-add,body.neo .fab-mic{
   background:#d9381a!important;color:#fffaf0!important;border:0!important;box-shadow:4px 4px 0 #16130f!important;border-radius:999px!important;
 }
 body.neo .vbtn.on,body.neo .seg-tabs button.on{box-shadow:0 0 0 2px #fffaf0,4px 4px 0 2px #16130f!important}
-body.neo .bigadd:hover,body.neo .modal .save:hover,body.neo .interpbtn:hover,body.neo .micbtn:hover,body.neo .fab-add:hover,body.neo .fab-mic:hover{background:#ffe14d!important;color:#16130f!important}
+@media (hover:hover){body.neo .bigadd:hover,body.neo .modal .save:hover,body.neo .interpbtn:hover,body.neo .micbtn:hover,body.neo .fab-add:hover,body.neo .fab-mic:hover{background:#ffe14d!important;color:#16130f!important}}
 body.neo .tabs button.on[data-t=ingreso]{background:#2b6b58!important;color:#fffaf0!important}
 body.neo .tabs button.on[data-t=gasto]{background:#d9381a!important;color:#fffaf0!important}
 body.neo .tabs button.on[data-t=deuda]{background:#ffe14d!important;color:#16130f!important}
@@ -1871,7 +1871,7 @@ body.neo .badge{background:#d9381a!important;color:#fffaf0!important;border:0!im
 /* selector de mes: una sola píldora */
 body.neo .monthsel.monthpill{background:#fffaf0!important;border:0!important;box-shadow:4px 4px 0 #16130f!important;border-radius:999px!important}
 body.neo .monthsel.monthpill select,body.neo .monthsel.monthpill .navm{background:transparent!important;box-shadow:none!important;border:0!important;color:#16130f!important}
-body.neo .monthsel.monthpill .navm:hover{background:#ffe14d!important;transform:none!important}
+@media (hover:hover){body.neo .monthsel.monthpill .navm:hover{background:#ffe14d!important;transform:none!important}}
 
 /* campos: píldora rellena de papel, sin borde */
 body.neo input,body.neo select{
@@ -1926,7 +1926,7 @@ body.neo .goal-head{margin:0 -12px 8px!important;padding:6px 10px!important}
 /* calendario: mosaicos cuadrados de papel, bien separados */
 body.neo .cc{background:#fffaf0!important;box-shadow:3px 3px 0 #16130f!important;border-radius:12px!important;aspect-ratio:1/1;min-height:0!important}
 body.neo .cc.today{background:#ffe14d!important}
-body.neo .cc:hover{background:#ffe14d!important}
+@media (hover:hover){body.neo .cc:hover{background:#ffe14d!important}}
 /* disponible hoy: tarjeta propia con barra de lo gastado */
 body.neo .daily-budget-card{background:#fffaf0!important;border:0!important;border-radius:16px!important;box-shadow:4px 4px 0 #16130f!important;padding:12px 16px!important;margin:0 0 14px!important}
 body.neo .daily-budget-card .daily-title{font-size:.95rem!important;color:#16130f!important;font-weight:800}
@@ -1956,7 +1956,7 @@ body.neo .fab-mic{width:46px!important;height:46px!important;border-radius:50%!i
 body.neo .fab-mic svg{width:21px!important;height:21px!important}
 body.neo #lhAdd{background:#d9381a!important;color:#fffaf0!important}
 body.neo #searchToggle.on{background:#ffe14d!important}
-body.neo #lhAdd:hover{background:#ffe14d!important;color:#16130f!important}
+@media (hover:hover){body.neo #lhAdd:hover{background:#ffe14d!important;color:#16130f!important}}
 body.neo .list .lh{flex-wrap:nowrap!important}
 body.neo .search-wrap input[type=search]{padding-left:42px!important;padding-right:38px!important}
 body.neo .search-wrap .search-ic{opacity:.7;left:15px}
@@ -1996,13 +1996,13 @@ body.neo .pay-badge,body.neo button.pay-badge,body.neo button.pay-badge:hover,bo
 }
 body.neo .pay-badge svg{width:10px!important;height:10px!important;stroke-width:3.4}
 body.neo .pay-badge.pending,body.neo button.pay-badge.pending{background:#d9381a!important}
-body.neo button.pay-badge:hover{filter:brightness(1.12)}
+@media (hover:hover){body.neo button.pay-badge:hover{filter:brightness(1.12)}}
 body.neo button.pay-badge:active{box-shadow:0 0 0 #16130f!important;transform:translate(2px,2px)!important}
 
 /* tres botones abajo: guardar, cancelar y repetir (botón con estado) */
 body.neo .btn-row>button{border-radius:999px!important;font-weight:800!important}
 body.neo .btn-row .repeat-btn{border:0!important;border-radius:999px!important;box-shadow:3px 3px 0 #16130f!important;color:#16130f!important;font-weight:800!important;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .15s ease,background .15s ease}
-body.neo .btn-row .repeat-btn:hover{background:#ffe14d!important;transform:translate(-1px,-1px);box-shadow:4px 5px 0 #16130f!important}
+@media (hover:hover){body.neo .btn-row .repeat-btn:hover{background:#ffe14d!important;transform:translate(-1px,-1px);box-shadow:4px 5px 0 #16130f!important}}
 body.neo .btn-row .repeat-btn:has(input:checked){color:#fffaf0!important}
 body.neo .btn-row .repeat-btn input{border-radius:999px!important;box-shadow:none!important;background:transparent!important}
 
@@ -2103,7 +2103,7 @@ body.neo .al .when{color:#16130f!important;font-weight:700}
 body.neo .al.r .when{color:#d9381a!important;font-weight:800}
 body.neo .al .amt{color:#16130f!important}
 body.neo .al button{background:#2b6b58!important;color:#fffaf0!important;padding:8px 14px!important;border-radius:999px!important;box-shadow:3px 3px 0 #16130f!important}
-body.neo .al button:hover{background:#ffe14d!important;color:#16130f!important}
+@media (hover:hover){body.neo .al button:hover{background:#ffe14d!important;color:#16130f!important}}
 body.neo .al button svg{stroke:currentColor}
 body.neo .alert-head .badge{box-shadow:2px 2px 0 #16130f}
 body.neo .alerts .al{box-shadow:3px 3px 0 #16130f!important}
@@ -2276,8 +2276,8 @@ body.neo .app-credit{padding-bottom:84px}
 /* barra inferior: cuatro celdas iguales, nada se asoma ni se superpone */
 body.neo .app-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;padding-left:12px!important;padding-right:12px!important;overflow:hidden!important}
 body.neo .app-nav-item,body.neo .app-nav-item:hover,body.neo .app-nav-item:active,body.neo .app-nav-item.on{box-shadow:none!important;transform:none!important;min-width:0;max-width:100%}
-body.neo .app-nav-item:hover{background:#efe8d8!important}
-body.neo .app-nav-item.on:hover{background:#d9381a!important}
+@media (hover:hover){body.neo .app-nav-item:hover{background:#efe8d8!important}}
+@media (hover:hover){body.neo .app-nav-item.on:hover{background:#d9381a!important}}
 
 /* métricas: tres datos en fila, sin cintas de color arriba, texto corto */
 body.neo .mstats{gap:8px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -2301,7 +2301,7 @@ body.neo .year-month{
   background:#fffaf0!important;box-shadow:3px 3px 0 #16130f!important;
   align-items:center!important;justify-content:center!important;text-align:center!important;gap:3px!important;overflow:hidden;
 }
-body.neo .year-month:hover{background:#ffe14d!important}
+@media (hover:hover){body.neo .year-month:hover{background:#ffe14d!important}}
 body.neo .year-month.selected{background:#ffe14d!important;padding:6px 4px!important;box-shadow:0 0 0 2px #fffaf0,4px 4px 0 2px #16130f!important}
 body.neo .year-month.empty{background:#fffaf0!important;box-shadow:3px 3px 0 #16130f!important}
 body.neo .year-month.empty .year-month-name{color:#5f5849!important}
@@ -2320,13 +2320,14 @@ body.neo .settings-row,body.neo .settings-fold-panel>button{
   background:transparent!important;box-shadow:none!important;border-radius:0!important;border:0!important;
 }
 body.neo .settings-row:not(:last-child){box-shadow:inset 0 -2px 0 #fffaf0!important}
-body.neo .settings-row:hover,body.neo .settings-row:active,body.neo .settings-fold-panel>button:hover,body.neo .settings-fold-panel>button:active{
+body.neo .settings-row:active,body.neo .settings-fold-panel>button:active{
   background:#ffe14d!important;transform:none!important;box-shadow:none!important;
 }
-body.neo .settings-row:not(:last-child):hover{box-shadow:inset 0 -2px 0 #fffaf0!important}
+@media (hover:hover){body.neo .settings-row:hover,body.neo .settings-fold-panel>button:hover{background:#ffe14d!important;transform:none!important;box-shadow:none!important}}
+@media (hover:hover){body.neo .settings-row:not(:last-child):hover{box-shadow:inset 0 -2px 0 #fffaf0!important}}
 body.neo .settings-fold-panel{gap:10px!important;padding:10px 12px 14px!important;box-shadow:inset 0 2px 0 #fffaf0}
 body.neo .settings-fold-panel>button{background:#fffaf0!important;border-radius:999px!important;box-shadow:3px 3px 0 #16130f!important;padding:11px 16px!important}
-body.neo .settings-fold-panel>button:hover,body.neo .settings-fold-panel>button:active{background:#ffe14d!important;box-shadow:3px 3px 0 #16130f!important;transform:translate(-1px,-1px)!important}
+@media (hover:hover){body.neo .settings-fold-panel>button:hover{background:#ffe14d!important;box-shadow:3px 3px 0 #16130f!important;transform:translate(-1px,-1px)!important}}
 body.neo .settings-fold-panel>button:active{transform:translate(2px,2px)!important;box-shadow:0 0 0 #16130f!important}
 
 body.neo .ov{background:rgba(22,19,15,.6)!important}
@@ -4290,11 +4291,11 @@ function connectCloud(){
   if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(url)){alert('Pegá la URL de la app web (tiene que terminar en /exec).');return;}
   cloudUrl=url;localStorage.setItem('bois_cloud_url_v2',url);
   setCloud('Conectando…');
-  cloudRequest(url).then(d=>{
+  cloudRequest(url).then(async d=>{
     if(d&&d.ok===false)throw new Error(d.error||'Apps Script no pudo leer Google Drive.');
     if(!d||!Array.isArray(d.movs))throw 0;
     if(d.movs.length===0){cloudPush();setCloud('Conectado. Subiendo tus datos');}
-    else if(confirm('La copia de Drive tiene '+d.movs.length+' movimientos.\n\nAceptar = usar los de Drive.\nCancelar = subir los de este dispositivo.')){
+    else if(await kconfirm('La copia de Drive tiene '+d.movs.length+' movimientos.\n\n¿Qué datos querés usar?','Usar los de Drive','Subir los de este dispositivo')){
       if(!applyCloudState(d))throw new Error('La respuesta de Drive no tiene un estado válido.');
       setCloud('Sincronizado');
     } else { cloudPush(); }
@@ -4784,8 +4785,8 @@ function setSelectDefault(sel,t,prefer){
   if(hasOption(sel,wanted))el.value=wanted;
   else if(el.options.length)el.selectedIndex=0;
 }
-function addCategory(){
-  const raw=prompt('Nombre de la nueva categoría:');
+async function addCategory(){
+  const raw=await kprompt('Nombre de la nueva categoría:');
   if(raw===null)return;
   const name=raw.trim().replace(/\s+/g,' ');
   if(!name){alert('Escribí un nombre de categoría.');return;}
@@ -6102,17 +6103,20 @@ function updateMic(){
   const indicator=$('#voiceIndicator');if(indicator){indicator.classList.toggle('active',active);if(!active)indicator.classList.remove('speaking');}
   $('#micState').textContent=active?(micStatusText||'Activando micrófono…'):(micErrorMsg||'');
 }
-function refreshMicStatusRow(){
-  try{
-    if(!navigator.permissions||!navigator.permissions.query)return;
-    navigator.permissions.query({name:'microphone'}).then(function(p){
-      const row=$('#micStatusRow');
-      const label=function(){return p.state==='granted'?'Permitido':p.state==='denied'?'Denegado':'No solicitado';};
-      if(row)row.textContent=label();
-      p.onchange=function(){const r=$('#micStatusRow');if(r)r.textContent=label();};
-    }).catch(function(){});
-  }catch(e){}
+async function micGranted(){
+  const dl=downloadsPlugin&&downloadsPlugin();
+  if(dl&&dl.getMicPermission){try{return !!(await dl.getMicPermission()).granted;}catch(e){}}
+  try{if(navigator.permissions&&navigator.permissions.query){return (await navigator.permissions.query({name:'microphone'})).state==='granted';}}catch(e){}
+  return false;
 }
+async function refreshMicStatusRow(){
+  const row=$('#micStatusRow');if(!row)return;
+  let denied=false;
+  const ok=await micGranted();
+  if(!ok){try{denied=navigator.permissions&&(await navigator.permissions.query({name:'microphone'})).state==='denied';}catch(e){}}
+  row.textContent=ok?'Permitido':denied?'Denegado':'No solicitado';
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshMicStatusRow();});
 async function requestMicPermission(){
   const btn=$('#micPermBtn');
   const status=$('#micPermStatus');
@@ -6652,10 +6656,10 @@ async function wipe(){
   closeSettings();
   alert('Todos los datos fueron borrados. La conexión con Google Drive también se desconectó para evitar que vuelvan a cargarse.');
 }
-function confirmWipe(){
-  const first=confirm('¿Querés borrar TODOS los movimientos, servicios, objetivos y configuraciones guardadas?');
+async function confirmWipe(){
+  const first=await kconfirm('¿Querés borrar TODOS los movimientos, servicios, objetivos y configuraciones guardadas?','Continuar','Cancelar');
   if(!first)return;
-  const second=confirm('Esta acción no se puede deshacer. ¿Confirmás el borrado total?');
+  const second=await kconfirm('Esta acción no se puede deshacer. ¿Confirmás el borrado total?','Borrar todo','Cancelar');
   if(second)wipe();
 }
 
@@ -6938,6 +6942,33 @@ async function openMonthlyPdfFile(){
   }catch(e){console.error('Abrir PDF:',e);alert('El archivo quedó guardado, pero no encontré una aplicación para abrir PDF.');}
 }
 
+/* ===== Carteles con el branding de Flyfinanzas (reemplazan alert/confirm/prompt de Android) ===== */
+(function(){
+  function show(msg,okTxt,cancelTxt,input){
+    return new Promise(function(res){
+      const ov=document.createElement('div');ov.className='ov show kdlg';ov.style.zIndex='9999';
+      const m=document.createElement('div');m.className='modal';
+      const h=document.createElement('h3');h.textContent='Flyfinanzas';
+      const t=document.createElement('div');t.className='kd-msg';t.style.cssText='white-space:pre-line;font-weight:700;line-height:1.45;margin:6px 0 16px';t.textContent=String(msg==null?'':msg);
+      let inp=null;
+      const done=function(v){ov.remove();res(v);};
+      const ok=document.createElement('button');ok.className='save';ok.type='button';ok.textContent=okTxt||'Aceptar';
+      ok.onclick=function(){done(input?inp.value:true);};
+      m.appendChild(h);m.appendChild(t);
+      if(input){inp=document.createElement('input');inp.type='text';inp.style.marginBottom='12px';inp.addEventListener('keydown',function(e){if(e.key==='Enter')ok.click();});m.appendChild(inp);}
+      m.appendChild(ok);
+      if(cancelTxt){const c=document.createElement('button');c.className='save';c.type='button';c.style.cssText='background:var(--glass2);color:var(--txt);margin-top:8px';c.textContent=cancelTxt;c.onclick=function(){done(input?null:false);};m.appendChild(c);}
+      ov.appendChild(m);
+      ov.addEventListener('click',function(e){if(e.target===ov&&cancelTxt)done(input?null:false);});
+      document.body.appendChild(ov);
+      if(inp)setTimeout(function(){inp.focus();},50);
+    });
+  }
+  window.alert=function(msg){show(msg,'Aceptar');};
+  window.kconfirm=function(msg,okTxt,cancelTxt){return show(msg,okTxt||'Aceptar',cancelTxt||'Cancelar');};
+  window.kprompt=function(msg){return show(msg,'Aceptar','Cancelar',true);};
+})();
+
 /* ===== Lista de copias y carpeta de Drive ===== */
 async function listBackupFiles(){
   const FS=mcFS();if(!FS)return [];
@@ -6971,34 +7002,43 @@ async function openBackupList(){
 }
 async function restoreBackupFile(i){
   const f=(window.__backupFiles||[])[i];if(!f)return;
-  if(!confirm('Restaurar "'+f.name+'"?\n\nSe reemplazan los datos actuales por los de esa copia.'))return;
+  if(!await kconfirm('¿Restaurar "'+f.name+'"?\n\nSe reemplazan los datos actuales por los de esa copia.','Restaurar','Cancelar'))return;
   try{
-    const r=await mcFS().readFile({path:MC_DIR+'/'+f.name,directory:f.dir,encoding:'utf8'});
-    const imported=JSON.parse(r.data);
-    if(!imported||typeof imported!=='object'||!Array.isArray(imported.movs))throw new Error('Formato inválido');
-    state=mergeImportedCategories(imported);
-    ensureCats();migrateServiceCategories();ensureDateTimes();if(zeroExcedentesThroughJune2026()){}
-    save();buildMonths();render();
+    const r=f.uri?await downloadsPlugin().readBackupUri({uri:f.uri}):await mcFS().readFile({path:MC_DIR+'/'+f.name,directory:f.dir,encoding:'utf8'});
+    await restoreFromText(r.data);
     $('#ovBackups').classList.remove('show');
     const onb=$('#ovOnboarding');if(onb&&onb.classList.contains('show')){onbSlide=Math.min(onbSlide+1,onbOrder.length-1);updateOnbSlide();}
-    alert('Copia restaurada.');
+    alert(window.__restoreMsg);
   }catch(e){alert('No pude leer esa copia.');}
 }
 async function restoreFromText(txt){
   const imported=JSON.parse(txt);
   if(!imported||typeof imported!=='object'||!Array.isArray(imported.movs))throw new Error('Formato inválido');
+  const before=new Set((state&&state.cats)||[]);
   state=mergeImportedCategories(imported);
   ensureCats();migrateServiceCategories();ensureDateTimes();if(zeroExcedentesThroughJune2026()){}
   save();buildMonths();render();
+  const nCats=(state.cats||[]).filter(c=>!before.has(c)).length;
+  window.__restoreMsg='Copia restaurada.\n\n'+imported.movs.length+' movimientos recuperados'+(nCats?' y '+nCats+' categorías incorporadas desde la copia.':'.');
 }
 async function openBackupFolderNative(){
   const dl=downloadsPlugin();
-  if(!dl||!dl.pickBackupFile){$('#restoreFile').click();return false;}
+  if(!dl||!dl.pickBackupTree){$('#restoreFile').click();return false;}
   try{
-    const r=await dl.pickBackupFile();
-    await restoreFromText(r.data);
-    const b=$('#ovBackups');if(b)b.classList.remove('show');
-    alert('Copia restaurada.');
+    const r=await dl.pickBackupTree();
+    const files=JSON.parse(r.files||'[]').sort((x,y)=>(y.mtime-x.mtime)||y.name.localeCompare(x.name));
+    if(!files.length){alert('Esa carpeta no tiene copias (.json).');return false;}
+    let f=files[0];
+    if(files.length>1){
+      window.__backupFiles=files;
+      $('#backupList').innerHTML=files.map((x,i)=>'<button class="save" style="margin:0;background:var(--glass2);color:var(--txt);text-align:left" onclick="restoreBackupFile('+i+')">'+esc(x.name)+'</button>').join('');
+      $('#backupListHint').textContent='Tocá una copia para restaurarla.';
+      $('#ovBackups').classList.add('show');
+      return false;
+    }
+    const d=await dl.readBackupUri({uri:f.uri});
+    await restoreFromText(d.data);
+    alert(window.__restoreMsg);
     return true;
   }catch(e){
     if(!/elegiste/i.test(String(e&&e.message||e)))alert('No pude leer esa copia.');
@@ -7107,7 +7147,7 @@ function updateOnbSlide(){
   if(onbOrder[onbSlide]==='onb4')renderOnbCats();
 }
 function setOnbPermStatus(t){const e=$('#onbPermStatus');if(e)e.textContent=t;}
-async function onbPermMic(){await requestMicPermission();setOnbPermStatus('Micrófono listo.');}
+async function onbPermMic(){await requestMicPermission();await refreshMicStatusRow();setOnbPermStatus((await micGranted())?'Micrófono listo.':'Sin permiso de micrófono. Podés darlo desde Configuración.');}
 async function onbPermNotif(){
   if(!loadNotificationSettings().enabled)await toggleLocalNotifications();
   setOnbPermStatus(loadNotificationSettings().enabled?'Avisos activados.':'Podés activarlos más tarde en Configuración.');

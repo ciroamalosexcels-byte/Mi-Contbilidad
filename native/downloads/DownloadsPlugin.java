@@ -256,6 +256,75 @@ public class DownloadsPlugin extends Plugin {
         }
     }
 
+    /* Selector de CARPETA posicionado en Documentos/MiContabilidad; devuelve los .json que contiene */
+    @PluginMethod
+    public void pickBackupTree(PluginCall call) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try {
+            intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI,
+                DocumentsContract.buildTreeDocumentUri("com.android.externalstorage.documents", "primary:Documents/MiContabilidad"));
+        } catch (Exception ignored) { }
+        startActivityForResult(call, intent, "pickBackupTreeResult");
+    }
+
+    @ActivityCallback
+    private void pickBackupTreeResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
+            call.reject("No elegiste ninguna carpeta.");
+            return;
+        }
+        Uri tree = result.getData().getData();
+        try {
+            org.json.JSONArray arr = new org.json.JSONArray();
+            Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree));
+            try (Cursor c = getContext().getContentResolver().query(children, new String[] {
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                DocumentsContract.Document.COLUMN_LAST_MODIFIED }, null, null, null)) {
+                while (c != null && c.moveToNext()) {
+                    String name = c.getString(1);
+                    if (name == null || !name.toLowerCase().endsWith(".json")) continue;
+                    org.json.JSONObject o = new org.json.JSONObject();
+                    o.put("name", name);
+                    o.put("mtime", c.getLong(2));
+                    o.put("uri", DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0)).toString());
+                    arr.put(o);
+                }
+            }
+            JSObject out = new JSObject();
+            out.put("files", arr.toString());
+            call.resolve(out);
+        } catch (Exception error) {
+            call.reject("No pude leer la carpeta.", error);
+        }
+    }
+
+    @PluginMethod
+    public void readBackupUri(PluginCall call) {
+        try (java.io.InputStream in = getContext().getContentResolver().openInputStream(Uri.parse(call.getString("uri")));
+             java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream()) {
+            if (in == null) throw new IllegalStateException("No se pudo abrir la copia.");
+            byte[] chunk = new byte[8192];
+            int n;
+            while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+            JSObject out = new JSObject();
+            out.put("data", new String(buf.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
+            call.resolve(out);
+        } catch (Exception error) {
+            call.reject("No pude leer esa copia.", error);
+        }
+    }
+
+    @PluginMethod
+    public void getMicPermission(PluginCall call) {
+        boolean ok = androidx.core.content.ContextCompat.checkSelfPermission(getContext(), Manifest.permission.RECORD_AUDIO)
+            == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        JSObject out = new JSObject();
+        out.put("granted", ok);
+        call.resolve(out);
+    }
+
     @PluginMethod
     public void openBackupFolder(PluginCall call) {
         try {

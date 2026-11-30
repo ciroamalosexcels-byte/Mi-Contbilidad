@@ -86,3 +86,13 @@ Cada entrada nueva debe llevar fecha y hora (ej: `2026-11-26 15:30`).
 ## 2026-11-30 12:30
 - Llave de firma fija: keystore guardado como secreto `ANDROID_KEYSTORE_BASE64`; el workflow lo instala como debug.keystore. Copia local en `~/.android/flyfinanzas-debug.keystore` (guardarla, no subirla al repo). Desde esta APK las actualizaciones se instalan encima sin desinstalar.
 - Repintado forzado (`forceRepaint`) al volver a la app, tras el tutorial y al abrir: evita zonas en blanco del WebView.
+
+## 2026-11-30 13:00
+- "Abrir carpeta de copias" ahora usa selector de CARPETA (`pickBackupTree`) posicionado en Documentos/MiContabilidad (el selector de archivos abria Recientes). Si hay una sola copia .json se restaura directo; si hay varias, se listan.
+
+## 2026-11-30 13:30
+- Carteles con el branding de Flyfinanzas: `alert`, `kconfirm` y `kprompt` reemplazan los dialogos genericos de Android (restaurar copia, borrar todo, elegir Drive, nueva categoria). El aviso de copia restaurada indica movimientos y categorias incorporadas.
+
+## 2026-11-30 14:00
+- Permiso de microfono: nuevo metodo nativo `getMicPermission` (RECORD_AUDIO real); la fila de estado ya no dice "No solicitado" cuando esta permitido y se refresca al volver a la app.
+- Los estilos hover amarillos de Neo ahora van dentro de `@media (hover:hover)`: en el celular ya no queda el boton amarillo despues de tocarlo.
